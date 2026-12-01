@@ -42,7 +42,7 @@ const modules = [
       'Sign up includes all 4 onboarding steps merged inside this module: Step 1 (Sign up & OTP), Step 2 (KYC Verification), Step 3 (Nominee Details), and Step 4 (Pending KYC approval).',
       'Full Name, Email Address, Password, Confirm Password, and Terms agreement are required for standard registration.',
       'Phone Number is optional on the initial form; Referral Code can be applied if available.',
-      'Google Sign up routes through Google account selection and displays Zyvest Capital UAT consent for name and profile picture.',
+      'Google Sign up routes through Google account selection and displays Zyvest Capital consent for name and profile picture.',
       'Email OTP verification has a 2:28 countdown timer with a Resend OTP option below the OTP field.',
       'Each subsequent onboarding step (KYC, Nominee, Pending KYC approval) can be accessed and reviewed via the step cards below.',
       'Approved users get full access to Wallet and platform features; rejected users receive specific review feedback and a correction path.'
@@ -336,7 +336,7 @@ const onboardingSubmodules = {
       'Optionally enter a Referral Code and select Apply if available',
       'Enter a Password and Confirm Password',
       'Check the Agree to Privacy Policy & Terms & Conditions checkbox and click the green Sign up button',
-      'Or choose Google Sign up: select a Google account or add an account, then confirm sharing your name and profile picture with Zyvest Capital UAT',
+      'Or choose Google Sign up: select a Google account or add an account, then confirm sharing your name and profile picture with Zyvest Capital',
       'On the "Please verify your email" page, enter the OTP sent to your email before the 2:28 countdown timer expires',
       'Use the Resend OTP option below the OTP field if needed once available',
       'Select Continue after entering the valid OTP to proceed to Step 2 (KYC Verification)'
@@ -344,7 +344,7 @@ const onboardingSubmodules = {
     rules: [
       'Full Name, Email Address, Password, Confirm Password, and Terms checkbox are mandatory.',
       'Phone Number and Referral Code are optional.',
-      'Google Sign up routes through Google account selection and displays Zyvest Capital UAT consent.',
+      'Google Sign up routes through Google account selection and displays Zyvest Capital consent.',
       'The email OTP expires after 2:28; Resend OTP is available below the input field.'
     ],
     checks: [
@@ -1120,7 +1120,55 @@ function showZyvestToast(message) {
   setTimeout(() => toast.remove(), 4000);
 }
 
-function openDepositModalDemo(opener) {
+const zyvestDemoState = {
+  user: { name: 'Baasha', id: 'ZYVE-500', email: 'kabir.singh@example.com' },
+  withdrawableBalance: 183750.50,
+  totalBalance: 233401.74,
+  totalBonus: 0.00,
+  approvalInProgress: 3831.46,
+  monthlyTransactions: 180780.00,
+  mt5Accounts: [
+    { id: '3033599', label: 'Live - Zyvest Gold', balance: 64.00, bonus: 0.00, leverage: 200, type: 'Live' },
+    { id: '3033598', label: 'Live - Bug Test', balance: 112.00, bonus: 0.00, leverage: 200, type: 'Live' },
+    { id: '3033597', label: 'Live - Copier Grp', balance: 162.00, bonus: 0.00, leverage: 200, type: 'Live' }
+  ],
+  bankAccounts: [
+    { bank: 'State Bank of India', masked: '5058 **** **** 5888', country: 'India', holder: 'Baasha' }
+  ],
+  cryptoAddresses: [
+    { network: 'USDT (TRC-20)', address: 'TXYZ98234ab89cdef761234' },
+    { network: 'USDT (ERC-20)', address: '0x71C...8976F' }
+  ],
+  transactions: [
+    { name: 'Copy Master Subscription Fee Debit', date: '26/11/2026', status: 'Approved', type: 'Debit', module: 'Copier', amount: '10.0000' },
+    { name: 'Copy Master Subscription Fee Credit', date: '26/11/2026', status: 'Approved', type: 'Credit', module: 'Copier', amount: '10.0000' },
+    { name: 'Wallet Withdrawal', date: '24/11/2026', status: 'Pending', type: 'Debit', module: 'General', amount: '100.0000' },
+    { name: 'Wallet Withdrawal', date: '24/11/2026', status: 'Pending', type: 'Debit', module: 'General', amount: '251.0000' },
+    { name: 'Wallet Deposit', date: '24/11/2026', status: 'Pending', type: 'Credit', module: 'General', amount: '103.0000' },
+    { name: 'Wallet Deposit', date: '24/11/2026', status: 'Pending', type: 'Credit', module: 'General', amount: '100.0000' }
+  ]
+};
+
+function formatUsd(num) {
+  return '$' + Number(num || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function addLocalTx(name, type, moduleName, amount, status = 'Pending') {
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const yyyy = now.getFullYear();
+  zyvestDemoState.transactions.unshift({
+    name,
+    date: `${dd}/${mm}/${yyyy}`,
+    status,
+    type,
+    module: moduleName,
+    amount: Number(amount || 0).toFixed(4)
+  });
+}
+
+function openDepositModalDemo(opener, onUpdate) {
   const overlay = document.createElement('div');
   overlay.className = 'zyvest-modal-overlay';
   overlay.innerHTML = `
@@ -1146,10 +1194,8 @@ function openDepositModalDemo(opener) {
 
         <div class="zyvest-exact-group" id="mt5AccountSelectRow" style="display:none">
           <label class="zyvest-exact-label">Select MT5 Account <span class="req">*</span></label>
-          <select class="zyvest-exact-select">
-            <option>Live - Zyvest Gold (3033599) — $64.00</option>
-            <option>Live - Bug Test (3033598) — $112.00</option>
-            <option>Live - Copier Grp (3033597) — $162.00</option>
+          <select class="zyvest-exact-select" id="depMt5Select">
+            ${zyvestDemoState.mt5Accounts.map(acc => `<option value="${escapeHtml(acc.id)}">${escapeHtml(acc.label)} (${escapeHtml(acc.id)}) — ${formatUsd(acc.balance)}</option>`).join('')}
           </select>
         </div>
 
@@ -1167,7 +1213,7 @@ function openDepositModalDemo(opener) {
             <div>
               <label class="zyvest-exact-label">From Bank Account <span class="req">*</span></label>
               <select class="zyvest-exact-select" id="fromBankSelect">
-                <option>State Bank of India (5058 **** 5888)</option>
+                ${zyvestDemoState.bankAccounts.map(b => `<option>${escapeHtml(b.bank)} (${escapeHtml(b.masked)})</option>`).join('')}
               </select>
             </div>
             <div>
@@ -1187,7 +1233,7 @@ function openDepositModalDemo(opener) {
 
         <div class="zyvest-exact-group">
           <label class="zyvest-exact-label">Amount in USD <span class="req">*</span></label>
-          <input type="number" class="zyvest-exact-input" id="depAmountInput" value="500" placeholder="Enter amount">
+          <input type="number" class="zyvest-exact-input" id="depAmountInput" value="500" min="1" placeholder="Enter amount">
           <span style="font-size:11.5px;color:#00a663;font-weight:600;margin-top:3px" id="depConvertedTag">Converted value: ~500.00 USD / USDT</span>
         </div>
 
@@ -1235,12 +1281,15 @@ function openDepositModalDemo(opener) {
   const moveTab = overlay.querySelector('#moveFundsTab');
   const emailRow = overlay.querySelector('#emailWireToggleRow');
   const modalTitle = overlay.querySelector('#depTitle');
+  let activeDepTarget = 'wallet';
+  let activeMethod = 'fiat';
 
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       tabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-      const isMt5 = tab.dataset.depTab === 'mt5';
+      activeDepTarget = tab.dataset.depTab;
+      const isMt5 = activeDepTarget === 'mt5';
       mt5Row.style.display = isMt5 ? 'flex' : 'none';
       moveTab.style.display = isMt5 ? 'inline-block' : 'none';
       emailRow.style.display = isMt5 ? 'flex' : 'none';
@@ -1256,7 +1305,8 @@ function openDepositModalDemo(opener) {
     tab.addEventListener('click', () => {
       methodTabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-      const isMove = tab.dataset.method === 'move';
+      activeMethod = tab.dataset.method;
+      const isMove = activeMethod === 'move';
       bankRoutingRow.style.display = isMove ? 'none' : 'block';
       uploadGroup.style.display = isMove ? 'none' : 'flex';
     });
@@ -1274,7 +1324,7 @@ function openDepositModalDemo(opener) {
   applyBtn?.addEventListener('click', () => {
     const code = campInput.value.trim().toUpperCase();
     if (code) {
-      showZyvestToast(`Promo code "${code}" applied! Deposit bonus eligibility activated.`);
+      showZyvestToast(`Promo code "${code}" applied locally! Bonus eligibility activated.`);
     } else {
       campInput.focus();
     }
@@ -1291,13 +1341,171 @@ function openDepositModalDemo(opener) {
   });
 
   overlay.querySelector('#btnSubmitDeposit')?.addEventListener('click', () => {
-    const amt = amtInput.value || 0;
+    const amt = Math.max(0, parseFloat(amtInput.value) || 0);
+    if (amt <= 0) { amtInput.focus(); return; }
+    if (activeDepTarget === 'mt5' && activeMethod === 'move') {
+      const mt5Id = overlay.querySelector('#depMt5Select')?.value;
+      const acc = zyvestDemoState.mt5Accounts.find(a => a.id === mt5Id);
+      if (amt <= zyvestDemoState.withdrawableBalance && acc) {
+        zyvestDemoState.withdrawableBalance -= amt;
+        acc.balance += amt;
+        addLocalTx(`Move Funds to MT5 (${acc.id})`, 'Credit', 'General', amt, 'Approved');
+      }
+    } else {
+      zyvestDemoState.monthlyTransactions += amt;
+      addLocalTx(activeDepTarget === 'mt5' ? 'MT5 Deposit' : 'Wallet Deposit', 'Credit', 'General', amt, 'Pending');
+    }
     close();
-    showZyvestToast(`Deposit request of $${amt} submitted! Verification is now in progress.`);
+    onUpdate?.();
+    showZyvestToast(`Deposit request of ${formatUsd(amt)} recorded locally (no API call).`);
   });
 }
 
-function openTransferModalDemo(opener) {
+function openWithdrawModalDemo(opener, onUpdate) {
+  const overlay = document.createElement('div');
+  overlay.className = 'zyvest-modal-overlay';
+  overlay.innerHTML = `
+    <div class="zyvest-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="wdTitle">
+      <button type="button" class="zyvest-exact-close close-modal" aria-label="Close modal">×</button>
+      <div class="zyvest-green-banner-card">
+        <span class="white-dot"></span>
+        <h2 id="wdTitle">Withdraw from your wallet</h2>
+        <p>Request payouts directly to your verified bank account or USDT wallet</p>
+        <div class="zyvest-withdrawable-pill">
+          <div style="font-size:10.5px;opacity:0.88;text-transform:uppercase;letter-spacing:.6px">Withdrawable Balance</div>
+          <div style="font-size:20px;font-weight:800;margin-top:2px" id="wdBannerAvail">${formatUsd(zyvestDemoState.withdrawableBalance)}</div>
+        </div>
+        <div class="instructions-title">Withdrawal Rules</div>
+        <ol class="instructions-list">
+          <li>Select Wallet or MT5 Account as the withdrawal source.</li>
+          <li>Choose Fiat (Bank) or Crypto (USDT) payout destination.</li>
+          <li>Amount cannot exceed current Withdrawable Balance.</li>
+          <li>Payout funds move to Approval in Progress during compliance review.</li>
+        </ol>
+      </div>
+      <div class="zyvest-form-side">
+        <div class="zyvest-exact-tabs">
+          <button type="button" class="zyvest-exact-tab active" data-wd-tab="wallet">Withdraw From Wallet</button>
+          <button type="button" class="zyvest-exact-tab" data-wd-tab="mt5">Withdraw From MT5</button>
+        </div>
+
+        <div class="zyvest-exact-group" id="wdMt5Row" style="display:none">
+          <label class="zyvest-exact-label">Select MT5 Account <span class="req">*</span></label>
+          <select class="zyvest-exact-select" id="wdMt5Select">
+            ${zyvestDemoState.mt5Accounts.map(acc => `<option value="${escapeHtml(acc.id)}">${escapeHtml(acc.label)} (${escapeHtml(acc.id)}) — ${formatUsd(acc.balance)}</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="zyvest-exact-group">
+          <label class="zyvest-exact-label">Payout Method <span class="req">*</span></label>
+          <div class="zyvest-exact-tabs" style="margin-bottom:0">
+            <button type="button" class="zyvest-exact-tab active" data-wd-method="fiat">Fiat Currency</button>
+            <button type="button" class="zyvest-exact-tab" data-wd-method="crypto">Crypto Currency</button>
+          </div>
+        </div>
+
+        <div class="zyvest-exact-group" id="wdBankRow">
+          <label class="zyvest-exact-label">To Bank Account <span class="req">*</span></label>
+          <select class="zyvest-exact-select">
+            ${zyvestDemoState.bankAccounts.map(b => `<option>${escapeHtml(b.bank)} (${escapeHtml(b.masked)})</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="zyvest-exact-group" id="wdCryptoRow" style="display:none">
+          <label class="zyvest-exact-label">To USDT Address <span class="req">*</span></label>
+          <select class="zyvest-exact-select">
+            ${zyvestDemoState.cryptoAddresses.map(c => `<option>${escapeHtml(c.network)} — ${escapeHtml(c.address)}</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="zyvest-exact-group">
+          <label class="zyvest-exact-label">Amount in USD <span class="req">*</span></label>
+          <input type="number" class="zyvest-exact-input" id="wdAmountInput" value="250" min="1" placeholder="Enter withdrawal amount">
+          <span style="font-size:11.5px;color:#00a663;font-weight:600;margin-top:3px" id="wdConvertedTag">Converted payout: ~250.00 USD / USDT</span>
+        </div>
+
+        <div class="zyvest-exact-group">
+          <label class="zyvest-exact-label">Write Note (Optional)</label>
+          <input type="text" class="zyvest-exact-input" placeholder="Write withdrawal note">
+        </div>
+
+        <div class="zyvest-exact-actions">
+          <button type="button" class="zyvest-exact-btn-cancel close-modal">Cancel</button>
+          <button type="button" class="zyvest-exact-btn-submit" id="btnSubmitWithdraw">Submit</button>
+        </div>
+      </div>
+    </div>`;
+
+  document.body.append(overlay);
+  const close = () => { overlay.remove(); opener?.focus(); };
+  overlay.querySelectorAll('.close-modal').forEach(b => b.addEventListener('click', close));
+  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+  overlay.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+  let wdSource = 'wallet';
+  const wdTabs = overlay.querySelectorAll('[data-wd-tab]');
+  const wdMt5Row = overlay.querySelector('#wdMt5Row');
+  const wdTitle = overlay.querySelector('#wdTitle');
+  wdTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      wdTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      wdSource = tab.dataset.wdTab;
+      const isMt5 = wdSource === 'mt5';
+      wdMt5Row.style.display = isMt5 ? 'flex' : 'none';
+      wdTitle.textContent = isMt5 ? 'Withdraw from MT5 Account' : 'Withdraw from your wallet';
+    });
+  });
+
+  const wdMethods = overlay.querySelectorAll('[data-wd-method]');
+  const wdBankRow = overlay.querySelector('#wdBankRow');
+  const wdCryptoRow = overlay.querySelector('#wdCryptoRow');
+  wdMethods.forEach(tab => {
+    tab.addEventListener('click', () => {
+      wdMethods.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const isCrypto = tab.dataset.wdMethod === 'crypto';
+      wdBankRow.style.display = isCrypto ? 'none' : 'flex';
+      wdCryptoRow.style.display = isCrypto ? 'flex' : 'none';
+    });
+  });
+
+  const wdAmtInput = overlay.querySelector('#wdAmountInput');
+  const wdConvTag = overlay.querySelector('#wdConvertedTag');
+  wdAmtInput?.addEventListener('input', () => {
+    const val = parseFloat(wdAmtInput.value) || 0;
+    wdConvTag.textContent = `Converted payout: ~${val.toFixed(2)} USD / USDT`;
+  });
+
+  overlay.querySelector('#btnSubmitWithdraw')?.addEventListener('click', () => {
+    const amt = Math.max(0, parseFloat(wdAmtInput.value) || 0);
+    if (amt <= 0) { wdAmtInput.focus(); return; }
+    if (wdSource === 'wallet') {
+      if (amt > zyvestDemoState.withdrawableBalance) {
+        showZyvestToast('Insufficient withdrawable balance for this request.');
+        return;
+      }
+      zyvestDemoState.withdrawableBalance -= amt;
+      zyvestDemoState.approvalInProgress += amt;
+      addLocalTx('Wallet Withdrawal', 'Debit', 'General', amt, 'Pending');
+    } else {
+      const mt5Id = overlay.querySelector('#wdMt5Select')?.value;
+      const acc = zyvestDemoState.mt5Accounts.find(a => a.id === mt5Id);
+      if (!acc || amt > acc.balance) {
+        showZyvestToast('Insufficient MT5 account balance for this withdrawal.');
+        return;
+      }
+      acc.balance -= amt;
+      zyvestDemoState.approvalInProgress += amt;
+      addLocalTx(`MT5 Withdrawal (${acc.id})`, 'Debit', 'General', amt, 'Pending');
+    }
+    close();
+    onUpdate?.();
+    showZyvestToast(`Withdrawal of ${formatUsd(amt)} moved to Approval in Progress (local demo).`);
+  });
+}
+
+function openTransferModalDemo(opener, onUpdate) {
   const overlay = document.createElement('div');
   overlay.className = 'zyvest-modal-overlay';
   overlay.innerHTML = `
@@ -1326,8 +1534,8 @@ function openTransferModalDemo(opener) {
           <div class="zyvest-exact-p2p-box">
             <div class="zyvest-exact-user-card">
               <div class="zyvest-exact-user-avatar">👤</div>
-              <div class="zyvest-exact-user-name">Baasha</div>
-              <div class="zyvest-exact-user-id">ZYVE-500</div>
+              <div class="zyvest-exact-user-name">${escapeHtml(zyvestDemoState.user.name)}</div>
+              <div class="zyvest-exact-user-id">${escapeHtml(zyvestDemoState.user.id)}</div>
             </div>
             <div class="zyvest-exact-p2p-arrow">➔</div>
             <div class="zyvest-exact-user-card" id="recipientUserCard">
@@ -1343,14 +1551,14 @@ function openTransferModalDemo(opener) {
             <div class="zyvest-exact-group">
               <label class="zyvest-exact-label">From Account <span class="req">*</span></label>
               <select class="zyvest-exact-select">
-                <option>Main Wallet ($183,750.50)</option>
-                <option>Live - Zyvest Gold (3033599)</option>
+                <option>Main Wallet (${formatUsd(zyvestDemoState.withdrawableBalance)})</option>
+                ${zyvestDemoState.mt5Accounts.map(acc => `<option>${escapeHtml(acc.label)} (${escapeHtml(acc.id)})</option>`).join('')}
               </select>
             </div>
             <div class="zyvest-exact-group">
               <label class="zyvest-exact-label">To Account <span class="req">*</span></label>
               <select class="zyvest-exact-select">
-                <option>Live - Copier Grp (3033597)</option>
+                ${zyvestDemoState.mt5Accounts.map(acc => `<option>${escapeHtml(acc.label)} (${escapeHtml(acc.id)})</option>`).join('')}
                 <option>Main Wallet</option>
               </select>
             </div>
@@ -1380,6 +1588,7 @@ function openTransferModalDemo(opener) {
   overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
   overlay.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
+  let transMode = 'wallet';
   const tabs = overlay.querySelectorAll('[data-trans-tab]');
   const p2pBlock = overlay.querySelector('#p2pBlock');
   const mt5Block = overlay.querySelector('#mt5Block');
@@ -1387,7 +1596,8 @@ function openTransferModalDemo(opener) {
     tab.addEventListener('click', () => {
       tabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-      const isMt5 = tab.dataset.transTab === 'mt5';
+      transMode = tab.dataset.transTab;
+      const isMt5 = transMode === 'mt5';
       p2pBlock.style.display = isMt5 ? 'none' : 'block';
       mt5Block.style.display = isMt5 ? 'block' : 'none';
     });
@@ -1406,21 +1616,28 @@ function openTransferModalDemo(opener) {
       recAvatar.style.color = '#00a663';
       recAvatar.textContent = '👤';
       recName.textContent = 'John Doe';
-      recId.textContent = 'ZYVE-742 · Verified';
-      showZyvestToast('Recipient validated: John Doe (ZYVE-742)');
+      recId.textContent = `${query.toUpperCase()} · Verified`;
+      showZyvestToast(`Recipient validated locally: John Doe (${query.toUpperCase()})`);
     }
   };
   findBtn?.addEventListener('click', doFind);
   recInput?.addEventListener('keydown', e => { if (e.key === 'Enter') doFind(); });
 
   overlay.querySelector('#btnSendTransfer')?.addEventListener('click', () => {
-    const amt = overlay.querySelector('#transAmtInput').value || '$0';
+    const rawAmt = overlay.querySelector('#transAmtInput').value || '0';
+    const numericAmt = parseFloat(String(rawAmt).replace(/[^0-9.]/g, '')) || 0;
+    if (numericAmt > 0 && numericAmt <= zyvestDemoState.withdrawableBalance) {
+      zyvestDemoState.withdrawableBalance -= numericAmt;
+      zyvestDemoState.monthlyTransactions += numericAmt;
+      addLocalTx(transMode === 'mt5' ? 'MT5 Internal Transfer' : 'Wallet Transfer (P2P)', 'Debit', 'General', numericAmt, 'Approved');
+    }
     close();
-    showZyvestToast(`Transfer request of ${amt} dispatched successfully!`);
+    onUpdate?.();
+    showZyvestToast(`Transfer of ${formatUsd(numericAmt)} completed locally (no API call).`);
   });
 }
 
-function openCreateMT5ModalDemo(opener) {
+function openCreateMT5ModalDemo(opener, onUpdate) {
   const overlay = document.createElement('div');
   overlay.className = 'zyvest-modal-overlay';
   overlay.innerHTML = `
@@ -1439,12 +1656,12 @@ function openCreateMT5ModalDemo(opener) {
 
         <div class="zyvest-exact-group">
           <label class="zyvest-exact-label">Account Type <span class="req">*</span></label>
-          <input type="text" class="zyvest-exact-input" value="Copier Grp" readonly>
+          <input type="text" class="zyvest-exact-input" id="mt5PlanInput" value="Copier Grp">
         </div>
 
         <div class="zyvest-exact-group">
           <label class="zyvest-exact-label">Leverage <span class="req">*</span></label>
-          <select class="zyvest-exact-select">
+          <select class="zyvest-exact-select" id="mt5LeverageSelect">
             <option value="">Select Leverage Amount</option>
             <option value="100">100</option>
             <option value="200" selected>200</option>
@@ -1455,7 +1672,7 @@ function openCreateMT5ModalDemo(opener) {
 
         <div class="zyvest-exact-group">
           <label class="zyvest-exact-label">Initial Deposit (USD)</label>
-          <input type="number" class="zyvest-exact-input" value="100">
+          <input type="number" class="zyvest-exact-input" id="mt5InitDeposit" value="100" min="0">
         </div>
 
         <div class="zyvest-exact-actions">
@@ -1471,23 +1688,41 @@ function openCreateMT5ModalDemo(opener) {
   overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
   overlay.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
+  let accMode = 'Live';
   const tabs = overlay.querySelectorAll('[data-acc-type]');
   const title = overlay.querySelector('#liveAccTitle');
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       tabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-      title.textContent = tab.dataset.accType === 'demo' ? 'Create Demo Account' : 'Create Live Account';
+      accMode = tab.dataset.accType === 'demo' ? 'Demo' : 'Live';
+      title.textContent = accMode === 'Demo' ? 'Create Demo Account' : 'Create Live Account';
     });
   });
 
   overlay.querySelector('#btnSubmitMT5')?.addEventListener('click', () => {
+    const plan = overlay.querySelector('#mt5PlanInput').value.trim() || 'Standard';
+    const lev = parseInt(overlay.querySelector('#mt5LeverageSelect').value, 10) || 200;
+    const initBal = Math.max(0, parseFloat(overlay.querySelector('#mt5InitDeposit').value) || 0);
+    const newId = String(3033600 + zyvestDemoState.mt5Accounts.length);
+    zyvestDemoState.mt5Accounts.push({
+      id: newId,
+      label: `${accMode} - ${plan}`,
+      balance: initBal,
+      bonus: 0,
+      leverage: lev,
+      type: accMode
+    });
+    if (accMode === 'Live' && initBal > 0 && initBal <= zyvestDemoState.withdrawableBalance) {
+      zyvestDemoState.withdrawableBalance -= initBal;
+    }
     close();
-    showZyvestToast('MT5 Account created successfully! Credentials sent to your email.');
+    onUpdate?.();
+    showZyvestToast(`MT5 ${accMode} Account (${newId}) added locally (no API call).`);
   });
 }
 
-function openSaveCryptoModalDemo(opener) {
+function openSaveCryptoModalDemo(opener, onUpdate) {
   const overlay = document.createElement('div');
   overlay.className = 'zyvest-modal-overlay';
   overlay.innerHTML = `
@@ -1501,8 +1736,7 @@ function openSaveCryptoModalDemo(opener) {
       <div class="zyvest-form-side">
         <div class="zyvest-exact-group">
           <label class="zyvest-exact-label">Select Crypto Currency <span class="req">*</span></label>
-          <select class="zyvest-exact-select">
-            <option selected>Select USDT Address</option>
+          <select class="zyvest-exact-select" id="cryptoNetSelect">
             <option>USDT (TRC-20)</option>
             <option>USDT (ERC-20)</option>
             <option>Bitcoin (BTC)</option>
@@ -1511,7 +1745,7 @@ function openSaveCryptoModalDemo(opener) {
 
         <div class="zyvest-exact-group">
           <label class="zyvest-exact-label">Type Address <span class="req">*</span></label>
-          <input type="text" class="zyvest-exact-input" placeholder="Type your USDT address" value="TXYZ98234ab89cdef761234">
+          <input type="text" class="zyvest-exact-input" id="cryptoAddrInput" placeholder="Type your USDT address" value="TXYZ98234ab89cdef761234">
         </div>
 
         <div class="zyvest-exact-actions">
@@ -1528,12 +1762,17 @@ function openSaveCryptoModalDemo(opener) {
   overlay.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
   overlay.querySelector('#btnSaveCrypto')?.addEventListener('click', () => {
+    const network = overlay.querySelector('#cryptoNetSelect').value;
+    const address = overlay.querySelector('#cryptoAddrInput').value.trim();
+    if (!address) { overlay.querySelector('#cryptoAddrInput').focus(); return; }
+    zyvestDemoState.cryptoAddresses.push({ network, address });
     close();
-    showZyvestToast('USDT Address saved successfully to your whitelist!');
+    onUpdate?.();
+    showZyvestToast('USDT Address saved locally to demo whitelist!');
   });
 }
 
-function openBankConnectModalDemo(opener) {
+function openBankConnectModalDemo(opener, onUpdate) {
   const overlay = document.createElement('div');
   overlay.className = 'zyvest-modal-overlay';
   overlay.innerHTML = `
@@ -1546,17 +1785,16 @@ function openBankConnectModalDemo(opener) {
         <div style="display:flex;flex-direction:column;gap:11px">
           <div class="zyvest-exact-group">
             <label class="zyvest-exact-label">Account Holder Name <span class="req">*</span></label>
-            <input type="text" class="zyvest-exact-input" placeholder="Enter your bank account name" value="Baasha">
+            <input type="text" class="zyvest-exact-input" id="bankHolderInput" placeholder="Enter your bank account name" value="Baasha">
           </div>
           <div class="zyvest-exact-group">
             <label class="zyvest-exact-label">Account Number <span class="req">*</span></label>
-            <input type="text" class="zyvest-exact-input" placeholder="Enter your bank account number" value="5058 9201 3341 5888">
+            <input type="text" class="zyvest-exact-input" id="bankNumberInput" placeholder="Enter your bank account number" value="5058 9201 3341 5888">
           </div>
           <div class="zyvest-exact-group">
             <label class="zyvest-exact-label">Country <span class="req">*</span></label>
-            <select class="zyvest-exact-select">
-              <option selected>Select your Country</option>
-              <option>India</option>
+            <select class="zyvest-exact-select" id="bankCountrySelect">
+              <option selected>India</option>
               <option>United Kingdom</option>
               <option>United Arab Emirates</option>
             </select>
@@ -1578,9 +1816,8 @@ function openBankConnectModalDemo(opener) {
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
             <div class="zyvest-exact-group">
               <label class="zyvest-exact-label">Select Bank <span class="req">*</span></label>
-              <select class="zyvest-exact-select">
-                <option selected>Select a bank</option>
-                <option>State Bank of India</option>
+              <select class="zyvest-exact-select" id="bankNameSelect">
+                <option selected>State Bank of India</option>
                 <option>HDFC Bank</option>
                 <option>Barclays Bank</option>
               </select>
@@ -1617,11 +1854,18 @@ function openBankConnectModalDemo(opener) {
   overlay.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
   overlay.querySelector('#btnBankUploadFile')?.addEventListener('click', () => {
-    showZyvestToast('Bank document attached successfully!');
+    showZyvestToast('Bank document attached locally!');
   });
   overlay.querySelector('#btnBankSubmit')?.addEventListener('click', () => {
+    const holder = overlay.querySelector('#bankHolderInput').value.trim() || 'Baasha';
+    const rawNum = overlay.querySelector('#bankNumberInput').value.replace(/\s+/g, '');
+    const masked = rawNum.length >= 8 ? `${rawNum.slice(0, 4)} **** **** ${rawNum.slice(-4)}` : '5058 **** **** 5888';
+    const bank = overlay.querySelector('#bankNameSelect').value;
+    const country = overlay.querySelector('#bankCountrySelect').value;
+    zyvestDemoState.bankAccounts.push({ bank, masked, country, holder });
     close();
-    showZyvestToast('Bank account submitted for compliance review!');
+    onUpdate?.();
+    showZyvestToast('Bank account added locally (no API call)!');
   });
 }
 
@@ -1629,11 +1873,11 @@ function openZyvestUserFlowSimulator(opener) {
   const overlay = document.createElement('div');
   overlay.className = 'zyvest-modal-overlay';
   overlay.innerHTML = `
-    <div class="zyvest-modal-dialog" style="max-width:880px;padding:24px;flex-direction:column;gap:18px" role="dialog" aria-modal="true">
+    <div class="zyvest-modal-dialog zyvest-sim-shell" role="dialog" aria-modal="true">
       <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ebebeb;padding-bottom:12px">
         <div>
-          <span class="module-step-badge">Interactive Website Flow Simulator</span>
-          <h2 style="margin:4px 0 0;font-size:18px;color:var(--ink)">Zyvest User Flow · Login → 2FA Setup → Dashboard</h2>
+          <span class="module-step-badge">100% Client-Side Preview · Zero External API Calls</span>
+          <h2 style="margin:4px 0 0;font-size:18px;color:var(--ink)">Zyvest User Side · Login → 2FA Gate → Dashboard & Wallet</h2>
         </div>
         <button type="button" class="zyvest-exact-close close-modal" aria-label="Close">×</button>
       </div>
@@ -1644,17 +1888,18 @@ function openZyvestUserFlowSimulator(opener) {
           <div style="max-width:380px;margin:20px auto;text-align:center">
             <div style="font-size:28px;font-weight:800;color:#00a663;margin-bottom:8px">zyvest</div>
             <h3 style="margin:0 0 6px;color:var(--ink)">Sign in to your account</h3>
-            <p style="margin:0 0 18px;font-size:12.5px;color:var(--muted)">Enter your registered email and password to proceed.</p>
+            <p style="margin:0 0 18px;font-size:12.5px;color:var(--muted)">Simulated client-side login. No external server or API request is sent.</p>
             <div style="display:flex;flex-direction:column;gap:10px;text-align:left">
               <div>
                 <label class="zyvest-exact-label">Email Address</label>
-                <input type="email" class="zyvest-exact-input" value="kabir.singh@example.com" readonly>
+                <input type="email" class="zyvest-exact-input" value="kabir.singh@example.com">
               </div>
               <div>
                 <label class="zyvest-exact-label">Password</label>
-                <input type="password" class="zyvest-exact-input" value="••••••••••••" readonly>
+                <input type="password" class="zyvest-exact-input" value="••••••••••••">
               </div>
               <button type="button" class="zyvest-exact-btn-submit" id="btnSimSignIn" style="margin-top:10px;width:100%">Sign in →</button>
+              <button type="button" class="zyvest-exact-btn-cancel" id="btnSimSkipToApp" style="width:100%;font-size:12px">Quick Preview: Jump Straight to Dashboard ➔</button>
             </div>
           </div>
         </div>
@@ -1667,23 +1912,22 @@ function openZyvestUserFlowSimulator(opener) {
             </div>
             <h3 style="margin:0 0 6px;color:var(--ink);font-size:20px">Two-Factor Authentication Setup</h3>
             <p style="margin:0 0 20px;font-size:13px;color:var(--muted);line-height:1.5">
-              To protect your capital and trading terminals, you must verify your identity. Choose an authentication channel below:
+              To protect your capital and trading terminals, verify your identity locally. Choose an authentication channel below:
             </p>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px">
               <button type="button" class="zyvest-exact-btn-black" id="btnSimMail2fa" style="height:auto;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px">
                 <span style="font-size:24px">✉️</span>
                 <span>Generate new code with mail</span>
-                <small style="opacity:0.8;font-size:11px">Send 6-digit OTP to email</small>
+                <small style="opacity:0.8;font-size:11px">Simulated 6-digit email OTP</small>
               </button>
               <button type="button" class="zyvest-exact-btn-black" id="btnSimApp2fa" style="height:auto;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px">
                 <span style="font-size:24px">📱</span>
                 <span>Open authenticator app</span>
-                <small style="opacity:0.8;font-size:11px">Pair with TOTP Authenticator</small>
+                <small style="opacity:0.8;font-size:11px">Simulated TOTP pairing</small>
               </button>
             </div>
 
-            <!-- OTP Input Box -->
             <div id="simOtpInputArea" style="display:none;background:#f9fbf9;border:1px solid #cce8d8;border-radius:10px;padding:18px">
               <p id="simOtpPromptText" style="margin:0 0 12px;font-size:12.5px;color:#044b2f;font-weight:600"></p>
               <div style="display:flex;justify-content:center;gap:8px;margin-bottom:14px">
@@ -1699,47 +1943,22 @@ function openZyvestUserFlowSimulator(opener) {
           </div>
         </div>
 
-        <!-- Step 3: Dashboard View -->
-        <div id="simStepDashboard" style="display:none">
-          <div style="background:#f4f6f8;border-radius:10px;padding:16px">
-            <!-- Sim Topnav -->
-            <div style="display:flex;align-items:center;justify-content:space-between;background:#ffffff;padding:10px 16px;border-radius:8px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,0.05)">
-              <div style="display:flex;align-items:center;gap:18px">
+        <!-- Step 3: Authenticated User Workspace (Dashboard + Wallet) -->
+        <div id="simStepApp" style="display:none">
+          <div class="zyvest-sim-app">
+            <div class="zyvest-sim-nav">
+              <div class="zyvest-sim-nav-links">
                 <span style="font-size:18px;font-weight:800;color:#00a663">zyvest</span>
-                <span style="font-size:12.5px;font-weight:700;color:#00a663;border-bottom:2px solid #00a663;padding-bottom:2px">Dashboard</span>
-                <span style="font-size:12.5px;font-weight:600;color:#555;cursor:pointer" id="btnSimGoWallet">Wallet</span>
-                <span style="font-size:12.5px;color:#888">Account Type</span>
-                <span style="font-size:12.5px;color:#888">IB</span>
-                <span style="font-size:12.5px;color:#888">Support</span>
+                <button type="button" class="zyvest-sim-nav-tab active" data-sim-tab="dashboard">Dashboard</button>
+                <button type="button" class="zyvest-sim-nav-tab" data-sim-tab="wallet">Wallet</button>
+                <button type="button" class="zyvest-sim-nav-tab" id="btnSimOpenPlans">Account Type</button>
               </div>
-              <div style="display:flex;align-items:center;gap:12px;font-size:12px">
-                <span>🔔</span>
-                <span style="font-weight:700;color:#333">Baasha (ZYVE-500)</span>
+              <div style="display:flex;align-items:center;gap:10px;font-size:12px">
+                <span class="zyvest-sim-badge-offline">Offline Mode · Zero API</span>
+                <span style="font-weight:700;color:var(--ink)">${escapeHtml(zyvestDemoState.user.name)} (${escapeHtml(zyvestDemoState.user.id)})</span>
               </div>
             </div>
-
-            <!-- Balances -->
-            <div style="background:#ffffff;border-radius:10px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,0.04);margin-bottom:14px">
-              <div style="font-size:12px;color:#666">Withdrawable Balance</div>
-              <div style="font-size:28px;font-weight:800;color:#044b2f;margin:2px 0">$183,750.50</div>
-              <div style="font-size:12px;color:#888;margin-bottom:16px">Total Balance (MT5 + Wallet): $233,401.74</div>
-              <div style="display:flex;gap:10px">
-                <button type="button" class="zyvest-exact-btn-black" id="btnSimOpenDeposit">Deposit</button>
-                <button type="button" class="zyvest-exact-btn-cancel" id="btnSimOpenWithdraw">Withdraw</button>
-                <button type="button" class="zyvest-exact-btn-cancel" id="btnSimOpenTransfer">Transfer</button>
-              </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-              <div style="background:#ffffff;border-radius:8px;padding:14px">
-                <div style="font-size:11px;color:#777">Total Transactions Overview</div>
-                <div style="font-size:18px;font-weight:800;color:#00a663">$180,780.00</div>
-              </div>
-              <div style="background:#ffffff;border-radius:8px;padding:14px">
-                <div style="font-size:11px;color:#777">Approval in Progress</div>
-                <div style="font-size:18px;font-weight:800;color:#ff9800">$3,831.46</div>
-              </div>
-            </div>
+            <div id="simAppBody"></div>
           </div>
         </div>
       </div>
@@ -1753,38 +1972,241 @@ function openZyvestUserFlowSimulator(opener) {
 
   const stepLogin = overlay.querySelector('#simStepLogin');
   const step2FA = overlay.querySelector('#simStep2FA');
-  const stepDash = overlay.querySelector('#simStepDashboard');
+  const stepApp = overlay.querySelector('#simStepApp');
   const otpArea = overlay.querySelector('#simOtpInputArea');
   const otpPrompt = overlay.querySelector('#simOtpPromptText');
+  const simAppBody = overlay.querySelector('#simAppBody');
+  let activeSimTab = 'dashboard';
+  let activeTxFilter = 'All';
+
+  const renderSimWorkspace = () => {
+    const mt5Sum = zyvestDemoState.mt5Accounts.reduce((acc, item) => acc + item.balance, 0);
+    const totalCombined = zyvestDemoState.withdrawableBalance + mt5Sum + 49313.24;
+
+    if (activeSimTab === 'dashboard') {
+      simAppBody.innerHTML = `
+        <div class="zyvest-sim-grid-2" style="margin-bottom:14px">
+          <div class="zyvest-sim-card">
+            <div style="font-size:12px;color:var(--muted)">Withdrawable Balance</div>
+            <div style="font-size:28px;font-weight:800;color:#00a663;margin:3px 0">${formatUsd(zyvestDemoState.withdrawableBalance)}</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:14px">Total Balance (MT5 + Wallet): ${formatUsd(totalCombined)}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+              <button type="button" class="zyvest-exact-btn-black" id="simDashDeposit">Deposit</button>
+              <button type="button" class="zyvest-exact-btn-cancel" id="simDashWithdraw">Withdraw</button>
+              <button type="button" class="zyvest-exact-btn-cancel" id="simDashTransfer">Transfer</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div style="background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px">
+                <div style="font-size:11px;color:var(--muted)">Total Bonus</div>
+                <div style="font-size:15px;font-weight:800;color:#00a663">${formatUsd(zyvestDemoState.totalBonus)}</div>
+                <div style="font-size:10.5px;color:var(--muted)">Unused Bonus: $0.00</div>
+              </div>
+              <div style="background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px">
+                <div style="font-size:11px;color:var(--muted)">Approval in Progress</div>
+                <div style="font-size:15px;font-weight:800;color:#e67e22">${formatUsd(zyvestDemoState.approvalInProgress)}</div>
+                <div style="font-size:10.5px;color:var(--muted)">Funds set aside for withdrawal</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zyvest-sim-card" style="display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink)">Total Transactions Overview</div>
+              <div style="font-size:26px;font-weight:800;color:#00a663;margin:4px 0">${formatUsd(zyvestDemoState.monthlyTransactions)}</div>
+              <div style="font-size:11.5px;color:var(--muted)">Overall transaction amount recorded locally.</div>
+            </div>
+            <div style="margin-top:16px;height:110px;display:flex;align-items:flex-end;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)">
+              <div style="flex:1;height:18%;background:#dce9e1;border-radius:4px 4px 0 0"></div>
+              <div style="flex:1;height:42%;background:#99d7b8;border-radius:4px 4px 0 0"></div>
+              <div style="flex:1;height:28%;background:#cce8d8;border-radius:4px 4px 0 0"></div>
+              <div style="flex:1.4;height:96%;background:#00a663;border-radius:4px 4px 0 0"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="zyvest-sim-grid-2">
+          <div class="zyvest-sim-card">
+            <div style="font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:10px">Overall Profit/Loss</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--soft);padding:12px;border-radius:8px;text-align:center">
+              <div><div style="font-size:13px;font-weight:800;color:var(--ink)">${escapeHtml(zyvestDemoState.mt5Accounts[0]?.id || '3033599')}</div><div style="font-size:10.5px;color:var(--muted)">MT5 ID</div></div>
+              <div><div style="font-size:13px;font-weight:800;color:var(--ink)">0</div><div style="font-size:10.5px;color:var(--muted)">Floating pnl</div></div>
+              <div><div style="font-size:13px;font-weight:800;color:var(--ink)">0</div><div style="font-size:10.5px;color:var(--muted)">Net realized pnl</div></div>
+              <div><div style="font-size:13px;font-weight:800;color:var(--ink)">0</div><div style="font-size:10.5px;color:var(--muted)">Open position</div></div>
+            </div>
+            <button type="button" class="zyvest-exact-btn-black" id="simGoWalletFromDash" style="width:100%;margin-top:12px">Open Full Wallet View ➔</button>
+          </div>
+          <div class="zyvest-sim-promo-card">
+            <div>
+              <div style="font-size:15px;font-weight:800">Learn Trading Easily With Finquo Versity</div>
+              <p style="margin:6px 0 0;font-size:12px;opacity:.88">Explore guided lessons, risk management playbooks, and market analysis inside the trading hub.</p>
+            </div>
+            <div style="font-size:12px;font-weight:800;letter-spacing:1px;margin-top:14px">FINQUO VERSITY</div>
+          </div>
+        </div>`;
+
+      simAppBody.querySelector('#simDashDeposit')?.addEventListener('click', e => openDepositModalDemo(e.currentTarget, renderSimWorkspace));
+      simAppBody.querySelector('#simDashWithdraw')?.addEventListener('click', e => openWithdrawModalDemo(e.currentTarget, renderSimWorkspace));
+      simAppBody.querySelector('#simDashTransfer')?.addEventListener('click', e => openTransferModalDemo(e.currentTarget, renderSimWorkspace));
+      simAppBody.querySelector('#simGoWalletFromDash')?.addEventListener('click', () => {
+        activeSimTab = 'wallet';
+        overlay.querySelectorAll('.zyvest-sim-nav-tab').forEach(b => b.classList.toggle('active', b.dataset.simTab === 'wallet'));
+        renderSimWorkspace();
+      });
+      return;
+    }
+
+    const filteredTx = zyvestDemoState.transactions.filter(tx => {
+      if (activeTxFilter === 'All') return true;
+      return tx.type === activeTxFilter || tx.module === activeTxFilter;
+    });
+
+    simAppBody.innerHTML = `
+      <div class="zyvest-sim-grid-2">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="zyvest-sim-card">
+            <div style="font-size:12px;color:var(--muted)">Withdrawable Balance</div>
+            <div style="font-size:26px;font-weight:800;color:#00a663;margin:2px 0">${formatUsd(zyvestDemoState.withdrawableBalance)}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:12px">Total Balance (MT5 + Wallet): ${formatUsd(totalCombined)}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="zyvest-exact-btn-black" id="simWalDeposit">Deposit</button>
+              <button type="button" class="zyvest-exact-btn-cancel" id="simWalWithdraw">Withdraw</button>
+              <button type="button" class="zyvest-exact-btn-cancel" id="simWalTransfer">Transfer</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="zyvest-sim-card">
+              <div style="font-size:11.5px;color:var(--muted)">Total Bonus</div>
+              <div style="font-size:15px;font-weight:800;color:#00a663">${formatUsd(zyvestDemoState.totalBonus)}</div>
+              <div style="font-size:10.5px;color:var(--muted)">Unused Bonus: $0.00</div>
+            </div>
+            <div class="zyvest-sim-card">
+              <div style="font-size:11.5px;color:var(--muted)">Approval in Progress</div>
+              <div style="font-size:15px;font-weight:800;color:#e67e22">${formatUsd(zyvestDemoState.approvalInProgress)}</div>
+              <div style="font-size:10.5px;color:var(--muted)">Withdrawal hold</div>
+            </div>
+          </div>
+
+          <div class="zyvest-sim-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><strong style="font-size:13px">My MT5 Accounts</strong><div style="font-size:11px;color:var(--muted)">${zyvestDemoState.mt5Accounts.length} accounts listed</div></div>
+              <button type="button" class="zyvest-exact-btn-black" style="height:30px;padding:0 12px;font-size:11.5px" id="simWalAddMt5">+ Add New</button>
+            </div>
+            <div class="zyvest-sim-mt5-grid">
+              ${zyvestDemoState.mt5Accounts.map(acc => `
+                <div class="zyvest-sim-mt5-card">
+                  <div style="font-size:11px;font-weight:700">${escapeHtml(acc.label)}</div>
+                  <div style="font-size:10.5px;opacity:.75">${escapeHtml(acc.id)}</div>
+                  <div style="font-size:14px;font-weight:800;margin-top:4px">${formatUsd(acc.balance)}</div>
+                  <div style="font-size:10px;opacity:.75">Bonus: $0.00</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="zyvest-sim-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><strong style="font-size:13px">My Bank Accounts</strong><div style="font-size:11px;color:var(--muted)">${zyvestDemoState.bankAccounts.length} accounts listed</div></div>
+              <button type="button" class="zyvest-exact-btn-black" style="height:30px;padding:0 12px;font-size:11.5px" id="simWalAddBank">+ Add New</button>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              ${zyvestDemoState.bankAccounts.map(b => `
+                <div class="zyvest-sim-bank-card">
+                  <div style="font-size:12px;font-weight:700">${escapeHtml(b.bank)}</div>
+                  <div style="font-size:12px;margin:4px 0;letter-spacing:.5px">${escapeHtml(b.masked)}</div>
+                  <div style="font-size:11px;opacity:.9">${escapeHtml(b.country)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="zyvest-sim-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><strong style="font-size:13px">My USDT Address</strong><div style="font-size:11px;color:var(--muted)">${zyvestDemoState.cryptoAddresses.length} addresses saved</div></div>
+              <button type="button" class="zyvest-exact-btn-black" style="height:30px;padding:0 12px;font-size:11.5px" id="simWalAddCrypto">+ Add New</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+              ${zyvestDemoState.cryptoAddresses.map(c => `<div style="font-size:11.5px;background:var(--soft);padding:7px 10px;border-radius:6px;border:1px solid var(--line)"><strong>${escapeHtml(c.network)}:</strong> <code>${escapeHtml(c.address)}</code></div>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="zyvest-sim-card" style="overflow-x:auto">
+          <div style="font-size:14px;font-weight:700;color:var(--ink)">Transaction History</div>
+          <div class="zyvest-sim-filter-row">
+            ${['All', 'Credit', 'Debit', 'General', 'Copier'].map(f => `<button type="button" class="zyvest-sim-filter-btn ${activeTxFilter === f ? 'active' : ''}" data-tx-filter="${f}">${f}</button>`).join('')}
+          </div>
+          <table class="zyvest-sim-tx-table">
+            <thead><tr><th>Transaction</th><th>Date</th><th>Status</th><th>Type</th><th>Module</th><th>Amount</th></tr></thead>
+            <tbody>
+              ${filteredTx.map(tx => `
+                <tr>
+                  <td>${escapeHtml(tx.name)}</td>
+                  <td>${escapeHtml(tx.date)}</td>
+                  <td><span class="zyvest-sim-tx-pill ${tx.status === 'Approved' ? 'approved' : 'pending'}">${escapeHtml(tx.status)}</span></td>
+                  <td>${escapeHtml(tx.type)}</td>
+                  <td>${escapeHtml(tx.module)}</td>
+                  <td style="font-weight:700;color:${tx.type === 'Credit' ? '#00a663' : 'inherit'}">${escapeHtml(tx.amount)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    simAppBody.querySelector('#simWalDeposit')?.addEventListener('click', e => openDepositModalDemo(e.currentTarget, renderSimWorkspace));
+    simAppBody.querySelector('#simWalWithdraw')?.addEventListener('click', e => openWithdrawModalDemo(e.currentTarget, renderSimWorkspace));
+    simAppBody.querySelector('#simWalTransfer')?.addEventListener('click', e => openTransferModalDemo(e.currentTarget, renderSimWorkspace));
+    simAppBody.querySelector('#simWalAddMt5')?.addEventListener('click', e => openCreateMT5ModalDemo(e.currentTarget, renderSimWorkspace));
+    simAppBody.querySelector('#simWalAddBank')?.addEventListener('click', e => openBankConnectModalDemo(e.currentTarget, renderSimWorkspace));
+    simAppBody.querySelector('#simWalAddCrypto')?.addEventListener('click', e => openSaveCryptoModalDemo(e.currentTarget, renderSimWorkspace));
+    simAppBody.querySelectorAll('[data-tx-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTxFilter = btn.dataset.txFilter;
+        renderSimWorkspace();
+      });
+    });
+  };
+
+  overlay.querySelectorAll('[data-sim-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeSimTab = btn.dataset.simTab;
+      overlay.querySelectorAll('[data-sim-tab]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSimWorkspace();
+    });
+  });
+
+  overlay.querySelector('#btnSimOpenPlans')?.addEventListener('click', e => openAccountTypesPlanModal(e.currentTarget));
 
   overlay.querySelector('#btnSimSignIn')?.addEventListener('click', () => {
     stepLogin.style.display = 'none';
     step2FA.style.display = 'block';
-    showZyvestToast('Credentials verified. 2FA security check initiated.');
+    showZyvestToast('Credentials verified locally. 2FA gate active.');
+  });
+
+  overlay.querySelector('#btnSimSkipToApp')?.addEventListener('click', () => {
+    stepLogin.style.display = 'none';
+    step2FA.style.display = 'none';
+    stepApp.style.display = 'block';
+    renderSimWorkspace();
   });
 
   overlay.querySelector('#btnSimMail2fa')?.addEventListener('click', () => {
     otpArea.style.display = 'block';
-    otpPrompt.innerHTML = '✉️ <strong>One-Time Passcode sent!</strong> Enter the 6-digit verification code sent to <code>kabir.singh@example.com</code>:';
-    showZyvestToast('Security code sent to email.');
+    otpPrompt.innerHTML = '✉️ <strong>Simulated OTP Ready!</strong> Enter the 6-digit demo code for <code>kabir.singh@example.com</code>:';
   });
 
   overlay.querySelector('#btnSimApp2fa')?.addEventListener('click', () => {
     otpArea.style.display = 'block';
-    otpPrompt.innerHTML = '📱 <strong>Authenticator TOTP Required:</strong> Enter the current 6-digit code from Google/Microsoft Authenticator:';
+    otpPrompt.innerHTML = '📱 <strong>Authenticator TOTP Required:</strong> Enter the 6-digit demo authenticator code:';
   });
 
   overlay.querySelector('#btnSimVerify2fa')?.addEventListener('click', () => {
     step2FA.style.display = 'none';
-    stepDash.style.display = 'block';
-    showZyvestToast('2FA Approved! Welcome to your Zyvest Dashboard.');
-  });
-
-  overlay.querySelector('#btnSimOpenDeposit')?.addEventListener('click', () => openDepositModalDemo());
-  overlay.querySelector('#btnSimOpenTransfer')?.addEventListener('click', () => openTransferModalDemo());
-  overlay.querySelector('#btnSimGoWallet')?.addEventListener('click', () => {
-    close();
-    openModule('wallet');
+    stepApp.style.display = 'block';
+    renderSimWorkspace();
+    showZyvestToast('2FA Approved! Running offline User Dashboard (zero API calls).');
   });
 }
 
@@ -1877,7 +2299,7 @@ function openModule(id) {
             <div>
               <p class="eyebrow"><span class="pulse"></span> LIVE INTERACTIVE WORKFLOWS</p>
               <h2>Wallet Actions & Account Setup Modals</h2>
-              <p>Test the exact Deposit, Transfer, Create MT5 Account, and Bank Account Connect modals directly in this Help Center guide.</p>
+              <p>Test the exact Deposit, Withdraw, Transfer, Create MT5 Account, Bank Connect, and Crypto Address modals locally with zero external API calls.</p>
             </div>
             <span class="module-step-badge">Interactive Demo</span>
           </div>
@@ -1889,6 +2311,16 @@ function openModule(id) {
                 <p>Test multi-channel funding with Fiat/Crypto, bank routing, live USD conversion, and 10MB payment proof upload.</p>
                 <button type="button" class="btn-action-primary open-deposit-modal-btn">
                   Open Deposit Modal Demo <b>→</b>
+                </button>
+              </div>
+            </div>
+            <div class="interactive-action-card">
+              <span class="interactive-card-icon">💸</span>
+              <div class="interactive-card-body">
+                <h3>Withdraw from Wallet & MT5</h3>
+                <p>Test payouts from Wallet or MT5 to Bank or USDT with live Withdrawable Balance validation and Approval hold tracking.</p>
+                <button type="button" class="btn-action-primary open-withdraw-modal-btn">
+                  Open Withdraw Modal Demo <b>→</b>
                 </button>
               </div>
             </div>
@@ -2017,6 +2449,10 @@ function openModule(id) {
   const depBtn = detail.querySelector('.open-deposit-modal-btn');
   if (depBtn) {
     depBtn.addEventListener('click', () => openDepositModalDemo(depBtn));
+  }
+  const wdBtn = detail.querySelector('.open-withdraw-modal-btn');
+  if (wdBtn) {
+    wdBtn.addEventListener('click', () => openWithdrawModalDemo(wdBtn));
   }
   const transBtn = detail.querySelector('.open-transfer-modal-btn');
   if (transBtn) {
@@ -2168,6 +2604,9 @@ document.querySelector('#menuToggle').addEventListener('click', event => {
   const nav = document.querySelector('.top-links');
   const isOpen = nav.classList.toggle('open');
   event.currentTarget.setAttribute('aria-expanded', String(isOpen));
+});
+document.querySelector('#openUserFlowHeaderBtn')?.addEventListener('click', event => {
+  openZyvestUserFlowSimulator(event.currentTarget);
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
 renderModules();

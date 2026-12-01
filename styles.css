@@ -376,6 +376,41 @@ body.dark .totp-digit{background:#16241b;border-color:#2c3b32;color:#fff}
 /* Toast */
 .zyvest-toast{position:fixed;bottom:24px;right:24px;background:#103923;color:#89dfb1;padding:12px 18px;border-radius:8px;border:1px solid #286341;box-shadow:0 8px 24px rgba(0,0,0,0.25);font-size:.875rem;font-weight:600;display:flex;align-items:center;gap:8px;z-index:100000;animation:zyvestSlideUp .2s ease}
 
+/* Offline User-Side Simulator Workspace (Dashboard + Wallet Clone) */
+.zyvest-sim-shell{max-width:1040px;width:96vw;padding:20px 24px;flex-direction:column;gap:14px}
+.zyvest-sim-app{background:#f4f6f8;border-radius:12px;padding:14px;border:1px solid #e6ece8}
+.zyvest-sim-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#ffffff;padding:10px 16px;border-radius:10px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.zyvest-sim-nav-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.zyvest-sim-nav-tab{background:transparent;border:none;font-size:12.5px;font-weight:600;color:#66706a;cursor:pointer;padding:6px 4px;border-bottom:2px solid transparent;transition:all .15s}
+.zyvest-sim-nav-tab.active{color:#00a663;border-bottom-color:#00a663;font-weight:700}
+.zyvest-sim-badge-offline{background:#eef8f2;color:#087950;border:1px solid #bce3cc;border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:700}
+.zyvest-sim-grid-2{display:grid;grid-template-columns:1.05fr 0.95fr;gap:14px}
+.zyvest-sim-card{background:#ffffff;border-radius:10px;padding:16px;border:1px solid #e7ece9;box-shadow:0 2px 6px rgba(0,0,0,0.03)}
+.zyvest-sim-mt5-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.zyvest-sim-mt5-card{background:#e5e7eb;border-radius:8px;padding:10px;position:relative}
+.zyvest-sim-bank-card{background:linear-gradient(135deg,#00c97e 0%,#00a663 100%);color:#ffffff;border-radius:10px;padding:14px 16px;max-width:230px;margin-top:10px}
+.zyvest-sim-promo-card{background:linear-gradient(135deg,#311b69 0%,#5f2eea 100%);color:#ffffff;border-radius:10px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.zyvest-sim-tx-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:10px}
+.zyvest-sim-tx-table th{text-align:left;padding:7px 6px;color:#728078;border-bottom:1px solid #e7ece9;font-weight:700}
+.zyvest-sim-tx-table td{padding:8px 6px;border-bottom:1px solid #f0f3f1;color:#2c3932}
+.zyvest-sim-tx-pill{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700}
+.zyvest-sim-tx-pill.approved{background:#e9f7ef;color:#087950}
+.zyvest-sim-tx-pill.pending{background:#fff7e6;color:#d46b08}
+.zyvest-sim-filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.zyvest-sim-filter-btn{background:#f4f6f8;border:1px solid #dce4df;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;color:#4f5d55;cursor:pointer}
+.zyvest-sim-filter-btn.active{background:#171717;border-color:#171717;color:#ffffff}
+.zyvest-withdrawable-pill{margin-top:14px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.32);border-radius:8px;padding:10px 12px}
+
+body.dark .zyvest-sim-app{background:#111a15;border-color:#26382d}
+body.dark .zyvest-sim-nav,body.dark .zyvest-sim-card{background:#18241d;border-color:#283b30}
+body.dark .zyvest-sim-nav-tab{color:#a8bbb0}
+body.dark .zyvest-sim-nav-tab.active{color:#6ce0a2;border-bottom-color:#6ce0a2}
+body.dark .zyvest-sim-mt5-card{background:#223329;color:#e7eee9}
+body.dark .zyvest-sim-tx-table th{color:#9ab0a3;border-color:#283b30}
+body.dark .zyvest-sim-tx-table td{color:#dce7e0;border-color:#223128}
+body.dark .zyvest-sim-filter-btn{background:#1f2e25;border-color:#304538;color:#c2d4c9}
+body.dark .zyvest-sim-filter-btn.active{background:#00a663;border-color:#00a663;color:#ffffff}
+
 /* Dark mode adjustments for exact replicas */
 body.dark .zyvest-modal-dialog{background:#18231c;border-color:#2a3d31}
 body.dark .zyvest-exact-tab{background:#233328;border-color:#2c4033;color:#c0d4c7}
@@ -397,5 +432,7 @@ body.dark .zyvest-bank-illustration-box p{color:#a9e6c4}
   .zyvest-green-banner-card{width:100%}
   .zyvest-modal-dialog.bank-connect-dialog{grid-template-columns:1fr;padding:22px 18px}
   .zyvest-bank-illustration-box{min-height:200px}
+  .zyvest-sim-grid-2{grid-template-columns:1fr}
+  .zyvest-sim-mt5-grid{grid-template-columns:1fr}
 }
 

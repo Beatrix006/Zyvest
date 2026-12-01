@@ -16,7 +16,7 @@ Open `index.html` in a modern browser. No build step or package installation is 
 - Shows detailed steps, business rules, account states, verification checks, and project-managed screenshot references
 - Includes responsive layout, guide search, role navigation, and persistent light/dark theme
 
-This is a documentation website. Its guide buttons open help content; they do not sign users into Zyvest, create accounts, submit KYC, approve requests, or process Wallet transactions. Use **Open Zyvest website** to visit the separate product site.
+This is a standalone documentation and interactive preview website with zero external API calls. Its guide buttons open help content and self-contained client-side interactive demos; they do not connect to external backends, sign into production accounts, or transmit real money. Use **Launch User Demo** in the top navigation bar to preview the offline Login -> 2FA -> Dashboard -> Wallet user flow locally.
 
 Admin overview cards open Help Center detail pages. The Dashboard card includes a thumbnail of the reference image, and its detail explains the charts and every visible metric. The Customers guide includes User Management and MT5 Management references and field descriptions. The Transactions guide includes seven screenshots and concise cards for All Wallets, Wallet/MT5 Deposits, Wallet/MT5 Withdrawals, and Wallet/MT5 Internal Transfers. The Support guide includes nine screenshots, ticket list and filter explanations, status labels, and the admin flow for creating a ticket for a selected user. Other Admin cards say “Update coming soon” until their workflows are provided. Card clicks do not perform administrator actions on the Zyvest website.
 
