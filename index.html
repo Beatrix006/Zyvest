@@ -3,28 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f6f8">
-  <meta name="description" content="Zyvest B2B Architecture, Complete User Manual, Separate Module Links, Interactive Offline Simulators, and User-Perspective FAQ Hub.">
-  <title>Zyvest B2B Documentation & User Manual</title>
+  <meta name="theme-color" content="#f4f7f5">
+  <meta name="description" content="Zyvest Website Help Center — simple visual guides, flow diagrams, screenshots, and FAQs for Users and Admins.">
+  <title>Zyvest Website Help Center</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=b2b-v4-20261205">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=clean-help-20261205">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#overview" data-route="overview" aria-label="Zyvest Documentation Home">
+    <a class="brand" href="#home" data-route="home" aria-label="Zyvest Website Help Center home">
       <span class="brand-mark">z</span>
-      <span>zyvest<span class="brand-light">B2B MANUAL & ARCHITECTURE</span></span>
+      <span>zyvest<span class="brand-light">WEBSITE HELP CENTER</span></span>
     </a>
 
     <nav class="top-links" aria-label="Main navigation">
-      <button class="nav-button active" data-view="home" data-route="overview">Overview</button>
-      <button class="nav-button" data-view="architecture" data-route="architecture">Architecture</button>
-      <button class="nav-button" data-view="user" data-route="user">User Manual</button>
-      <button class="nav-button" data-view="b2b" data-route="b2b">B2B & IB</button>
-      <button class="nav-button" data-view="admin" data-route="admin">Admin</button>
-      <button class="nav-button" data-view="faq" data-route="faq">FAQ</button>
+      <button class="nav-button active" data-view="home">Home</button>
+      <button class="nav-button" data-view="user">User guides</button>
+      <button class="nav-button" data-view="admin">Admin guides</button>
+      <button class="nav-button" data-view="more-info">More information</button>
+      <button class="nav-button" data-view="faq">FAQ</button>
     </nav>
 
     <div class="topbar-actions">
@@ -32,270 +31,108 @@
         <span class="theme-icon" aria-hidden="true">☾</span>
         <span class="theme-label">Dark</span>
       </button>
-      <button class="login-link" id="openUserFlowHeaderBtn" type="button">
-        <span class="pulse-inline" aria-hidden="true"></span>
-        Launch Offline Demo <span aria-hidden="true">→</span>
-      </button>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
     </div>
   </header>
 
   <main id="home">
-    <!-- ==================== OVERVIEW / FRONT DASHBOARD (CARDS FIRST -> FLOW SECOND) ==================== -->
+    <!-- ==================== HOME PAGE: SIMPLE 4-CARD SELECTION ==================== -->
     <section class="intro" id="overviewView">
-      <!-- 1. Front Dashboard Toolbar (matching Image 2) -->
-      <div class="toolbar front-dashboard-toolbar">
-        <label class="search-box">
-          <span aria-hidden="true">⌕</span>
-          <input id="overviewSearchInput" type="search" placeholder="Search User manual steps, fields, rules, or limits (e.g. 10MB, 2FA, MT5, Swift)" autocomplete="off" aria-label="Search homepage cards and guides">
-        </label>
-        <div class="role-switch">
-          <button class="switch-button selected" data-view="user">User</button>
-          <button class="switch-button" data-view="b2b">B2B</button>
-          <button class="switch-button" data-view="admin">Admin</button>
-        </div>
+      <div class="home-header">
+        <p class="eyebrow"><span class="pulse"></span> ZYVEST WEBSITE HELP CENTER</p>
+        <h1>Who are you, and what would you like to understand?</h1>
+        <p class="intro-text">
+          Select whether you are a <strong>User</strong> or an <strong>Admin</strong> to see only the guides meant for you—or choose <strong>More Information</strong> and <strong>FAQ</strong> to learn how Zyvest works step by step.
+        </p>
       </div>
 
-      <!-- 2. Enlarged Primary "User" & "Admin" Cards on Homepage -->
-      <div class="role-grid role-grid-primary" aria-label="Choose User or Admin documentation">
-        <button class="role-card role-card-large" data-view="user">
-          <span class="role-icon role-icon-lg">♙</span>
+      <!-- Exactly 4 Display Cards: User, Admin, More Information (Settings logo), FAQ -->
+      <div class="home-cards-grid" aria-label="Choose a Help Center section">
+        <button class="role-card home-card" data-view="user">
+          <span class="role-icon" aria-hidden="true">♙</span>
           <span class="role-label">ARE YOU A</span>
           <strong>User</strong>
-          <span class="role-description">Read complete end-to-end manuals for Zyvest website login, 4-step signup &amp; KYC verification, Profile &amp; Account Types, 2FA security gate, and Wallet deposits, withdrawals, P2P transfers &amp; MT5 accounts.</span>
-          <span class="role-action">View User guides <b>→</b></span>
+          <span class="role-description">
+            Follow simple step-by-step guides for signing up, verifying your identity (KYC), setting up 2FA security, and using your Dashboard &amp; Wallet.
+          </span>
+          <span class="role-action">Open User guides <b>→</b></span>
         </button>
-        <button class="role-card role-card-large" data-view="admin">
-          <span class="role-icon role-icon-lg">⚙</span>
+
+        <button class="role-card home-card" data-view="admin">
+          <span class="role-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          </span>
           <span class="role-label">ARE YOU AN</span>
           <strong>Admin</strong>
-          <span class="role-description">Read back-office administration guides covering the 17 Dashboard KPIs, Customer KYC &amp; Bank audits, Wallet/MT5 pending approvals, Support ticket workflows, and B2B Introducing Broker (IB) operations.</span>
-          <span class="role-action">View Admin guides <b>→</b></span>
+          <span class="role-description">
+            Read website administration guides covering the Admin Dashboard metrics, Customer KYC checks, Pending Deposits/Withdrawals, Support tickets, and IB tools.
+          </span>
+          <span class="role-action">Open Admin guides <b>→</b></span>
+        </button>
+
+        <button class="role-card home-card" data-view="more-info">
+          <span class="role-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+          </span>
+          <span class="role-label">HOW ZYVEST WORKS</span>
+          <strong>More Information</strong>
+          <span class="role-description">
+            New to Zyvest? See a visual flow diagram, real platform screen previews, and plain-English rules showing how the entire website works from start to finish.
+          </span>
+          <span class="role-action">See visual overview <b>→</b></span>
+        </button>
+
+        <button class="role-card home-card" data-view="faq">
+          <span class="role-icon" aria-hidden="true">?</span>
+          <span class="role-label">COMMON QUESTIONS</span>
+          <strong>FAQ</strong>
+          <span class="role-description">
+            Get clear, easy-to-understand answers to questions every first-time visitor asks—such as KYC review status, 2FA login gates, balances, and deposits.
+          </span>
+          <span class="role-action">Browse FAQ <b>→</b></span>
         </button>
       </div>
 
-      <!-- Compact B2B & Architecture Strip -->
-      <div class="b2b-track-strip">
-        <div class="b2b-strip-text">
-          <span class="route-scope">B2B &amp; ARCHITECTURE TRACK</span>
-          <strong>Institutional Partner Tiers, IB Hierarchy &amp; 5-Layer Architecture</strong>
-          <small>Compare Copier Group, Standard, Raw ECN &amp; VIP specs, inspect system state rules, or launch the zero-API User Flow demo.</small>
-        </div>
-        <div class="b2b-strip-actions">
-          <button type="button" class="pill-action" data-view="b2b">B2B &amp; IB Framework →</button>
-          <button type="button" class="pill-action" data-view="architecture">System Architecture →</button>
-        </div>
-      </div>
-
-      <!-- 3. Core Dashboard Module Cards (Image 2 Card Grid directly on Homepage) -->
-      <div class="module-grid home-module-grid" id="homeModuleGrid" aria-live="polite"></div>
-      <div class="empty-state" id="homeEmptyState" hidden><h2>No matching modules</h2><p>Try searching keywords like <code>KYC</code>, <code>2FA</code>, <code>MT5</code>, or <code>Deposit</code>.</p></div>
-
-      <!-- 4. Second in Flow (Image 1 Section: Overview + End-to-End Journey) -->
-      <div class="hero-shell hero-flow-second">
-        <div class="hero-badges">
-          <span class="eyebrow"><span class="pulse"></span> ZYVEST WEBSITE HELP CENTER · END-TO-END FLOW GUIDE</span>
-          <span class="version-pill">v3.0 · Zero-API Offline Spec</span>
-        </div>
-        <h1>What would you like to understand?</h1>
-        <p class="intro-text">
-          Follow the complete user &amp; B2B journey below—from initial registration and 2FA setup to verified Wallet funding and MT5 trading. This Help Center explains every flow locally and never calls external servers.
-        </p>
-        <div class="hero-cta-row">
-          <button type="button" class="primary-button hero-btn-primary" id="heroStartArchBtn" data-view="architecture">
-            Explore Platform Architecture <span>→</span>
-          </button>
-          <button type="button" class="secondary-button" id="heroLaunchDemoBtn">
-            Interactive User Demo (Offline) <span>▶</span>
-          </button>
-          <a href="#faq" class="ghost-link" data-view="faq">Read User &amp; B2B FAQs</a>
-        </div>
-      </div>
-
-      <!-- Quick Journey Roadmap -->
-      <div class="onboarding-roadmap" aria-label="User onboarding journey roadmap">
-        <div class="roadmap-header">
-          <span class="pulse"></span>
-          <span class="roadmap-title">USER DASHBOARD &amp; ONBOARDING JOURNEY</span>
-          <span class="roadmap-subtitle">4 primary dashboard modules · Click any stage to open</span>
-        </div>
-        <div class="roadmap-steps">
-          <a class="roadmap-step" href="#module/login" data-module="login">
-            <span class="step-num">01</span>
-            <div class="step-text"><strong>Log in</strong><small>#module/login</small></div>
-          </a>
-          <span class="step-separator" aria-hidden="true">→</span>
-          <a class="roadmap-step" href="#module/signup" data-module="signup">
-            <span class="step-num">02</span>
-            <div class="step-text"><strong>Sign up &amp; KYC</strong><small>#module/signup</small></div>
-          </a>
-          <span class="step-separator" aria-hidden="true">→</span>
-          <a class="roadmap-step" href="#module/profile" data-module="profile">
-            <span class="step-num">03</span>
-            <div class="step-text"><strong>Profile &amp; 2FA Gate</strong><small>#module/profile</small></div>
-          </a>
-          <span class="step-separator" aria-hidden="true">→</span>
-          <a class="roadmap-step step-unlocked" href="#module/wallet" data-module="wallet">
-            <span class="step-num">04</span>
-            <div class="step-text"><strong>Wallet &amp; Dashboard</strong><small>#module/wallet</small></div>
-          </a>
-        </div>
-      </div>
-
-      <!-- Separate Direct Links & Route Directory -->
-      <section class="directory-panel" aria-labelledby="directoryHeading">
-        <div class="section-head-split">
-          <div>
-            <p class="eyebrow">SEPARATE ACCESS LINKS &amp; AVAILABILITY</p>
-            <h2 id="directoryHeading">Direct Links to Every Zyvest Manual &amp; Module</h2>
-            <p class="section-sub">Every manual, architecture blueprint, simulator, and FAQ category has a dedicated URL hash you can open or copy directly.</p>
-          </div>
-          <a href="#architecture" class="pill-action" data-view="architecture">View Full Architecture ↗</a>
-        </div>
-        <div class="route-directory-grid" id="routeDirectoryGrid"></div>
-      </section>
-
-      <!-- Major Visiting Point FAQ Preview -->
-      <section class="overview-faq-panel" aria-labelledby="overviewFaqTitle">
-        <div class="section-head-split">
-          <div>
-            <p class="eyebrow">USER-PERSPECTIVE FAQ · MAJOR VISITING POINT</p>
-            <h2 id="overviewFaqTitle">Essential Questions Asked by New Users &amp; B2B Partners</h2>
-            <p class="section-sub">Written from a first-time user's perspective to eliminate confusion on KYC locks, 2FA gates, Withdrawable Balance, and MT5 accounts.</p>
-          </div>
-          <a href="#faq" class="pill-action" data-view="faq">Browse All FAQs →</a>
-        </div>
-        <div class="faq-accordion-list" id="overviewFaqList"></div>
-      </section>
-
       <p class="overview-note">
-        100% Static & Self-Contained Documentation Portal · Zero live backend API calls · All interactive modals run locally in your browser.
+        This Help Center is a visual reference guide to help you understand Zyvest clearly. Choose any card above to get started.
       </p>
     </section>
 
-    <!-- ==================== SYSTEM ARCHITECTURE BLUEPRINT ==================== -->
-    <section class="guide-view" id="architectureView" hidden>
-      <div class="guide-heading wide-heading">
-        <button class="back-link" data-view="home">← Back to Overview</button>
-        <p class="eyebrow">SYSTEM ARCHITECTURE & TECHNICAL BLUEPRINT</p>
-        <h1>How Zyvest Works End-to-End</h1>
-        <p>Designed for someone seeing Zyvest for the very first time. Click any architectural layer below to inspect preconditions, routes, data rules, and state transitions.</p>
-      </div>
-
-      <div class="arch-diagram-shell" id="archDiagramShell">
-        <div class="arch-nodes-row" id="archNodesRow"></div>
-        <div class="arch-inspector" id="archInspector" aria-live="polite"></div>
-      </div>
-
-      <section class="spec-panel">
-        <div class="section-head-split">
-          <div>
-            <p class="eyebrow">STATE MACHINE GOVERNANCE</p>
-            <h2>User Account Lifecycle & Access Matrix</h2>
-            <p class="section-sub">Exact platform permissions enforced at each onboarding and verification checkpoint.</p>
-          </div>
-        </div>
-        <div class="b2b-table-wrap">
-          <table class="b2b-spec-table">
-            <thead>
-              <tr>
-                <th>Lifecycle State</th>
-                <th>Entry Trigger</th>
-                <th>Permitted Modules</th>
-                <th>Restricted / Locked Actions</th>
-                <th>Direct Guide Link</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="state-badge state-neutral">1. Unregistered Visitor</span></td>
-                <td>Visits Login / Sign Up</td>
-                <td>Registration form, Google OAuth consent, Language selector</td>
-                <td>Dashboard, Profile, Wallet, MT5, IB</td>
-                <td><a href="#module/signup" data-module="signup">#module/signup</a></td>
-              </tr>
-              <tr>
-                <td><span class="state-badge state-warn">2. OTP Pending</span></td>
-                <td>Submits Sign Up form</td>
-                <td>6-digit Email OTP verification (2:28 countdown + Resend)</td>
-                <td>KYC, Dashboard, Wallet</td>
-                <td><a href="#module/signup/step-1" data-submodule-link="step-1">#module/signup/step-1</a></td>
-              </tr>
-              <tr>
-                <td><span class="state-badge state-warn">3. Onboarding Deferred / Review</span></td>
-                <td>Completes or skips KYC / Nominee</td>
-                <td>Dashboard overview &amp; status tracker ("Submission Under Review")</td>
-                <td>Deposit, Withdraw, P2P Transfer, Live MT5 Creation</td>
-                <td><a href="#module/signup/admin-approval" data-submodule-link="admin-approval">#module/signup/admin-approval</a></td>
-              </tr>
-              <tr>
-                <td><span class="state-badge state-danger">4. KYC Rejected</span></td>
-                <td>Admin declines ID or data</td>
-                <td>Rejection reason view + Document/Details Resubmission flow</td>
-                <td>All Wallet &amp; MT5 financial operations</td>
-                <td><a href="#module/signup/kyc" data-submodule-link="kyc">#module/signup/kyc</a></td>
-              </tr>
-              <tr>
-                <td><span class="state-badge state-info">5. Approved · 2FA Gate</span></td>
-                <td>Admin approves KYC; 2FA inactive</td>
-                <td>Mandatory "2FA not enabled" gate (Email OTP or Authenticator TOTP)</td>
-                <td>Main Dashboard &amp; Wallet remain gated until 2FA code verified</td>
-                <td><a href="#demo" id="archOpenSimLink">#demo (Test Gate)</a></td>
-              </tr>
-              <tr>
-                <td><span class="state-badge state-ok">6. Approved &amp; Verified</span></td>
-                <td>KYC Approved + 2FA Verified</td>
-                <td>Full Dashboard, Wallet, Deposit, Withdraw, P2P, MT5 Live/Demo, Bank Connect, USDT Whitelist</td>
-                <td>Locked KYC legal fields (Full Name, DOB, Address) require Re-Setup</td>
-                <td><a href="#module/wallet" data-module="wallet">#module/wallet</a></td>
-              </tr>
-              <tr>
-                <td><span class="state-badge state-b2b">7. Active B2B / IB Partner</span></td>
-                <td>Admin approves IB application</td>
-                <td>All client modules + IB Rebates, Client Hierarchy, Partner Type Tiers, Commissions</td>
-                <td>Restricted IB Types require direct Admin assignment</td>
-                <td><a href="#b2b" data-view="b2b">#b2b</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </section>
-
-    <!-- ==================== USER MANUAL VIEW ==================== -->
+    <!-- ==================== STEP 2: USER GUIDES (USER-ONLY INFORMATION) ==================== -->
     <section class="guide-view" id="userView" hidden>
       <div class="guide-heading">
-        <button class="back-link" data-view="home">← Back to Overview</button>
-        <p class="eyebrow">TRACK 01 · CLIENT OPERATIONS MANUAL</p>
-        <h1>Zyvest End-User Manual</h1>
-        <p>Complete reference for first-time users covering Authentication, 4-Step Onboarding, Profile &amp; Account Types, and the Dashboard/Wallet Treasury Engine.</p>
+        <button class="back-link" data-view="home">← Back to Home</button>
+        <p class="eyebrow">USER GUIDE</p>
+        <h1>Zyvest User Guides</h1>
+        <p>Follow the 4-step journey below from your first sign-in to using your Wallet and trading accounts. Click any step or module card for visual screenshots, clear rules, and step-by-step instructions.</p>
       </div>
 
-      <div class="onboarding-roadmap user-roadmap" aria-label="User onboarding journey steps">
+      <!-- Visual User Flow Diagram -->
+      <div class="onboarding-roadmap user-roadmap" aria-label="User onboarding and platform journey">
         <div class="roadmap-header">
           <span class="pulse"></span>
-          <span class="roadmap-title">USER MODULES & SEPARATE LINKS</span>
-          <span class="roadmap-subtitle">Select any module card or copy its direct URL hash</span>
+          <span class="roadmap-title">USER JOURNEY FLOW DIAGRAM</span>
+          <span class="roadmap-subtitle">4 main stages · Click any stage to open its detailed guide</span>
         </div>
         <div class="roadmap-steps">
           <button class="roadmap-step" type="button" data-module="login">
             <span class="step-num">01</span>
-            <div class="step-text"><strong>Log in</strong><small>#module/login</small></div>
+            <div class="step-text"><strong>Log in</strong><small>Email or Google sign-in</small></div>
           </button>
           <span class="step-separator" aria-hidden="true">→</span>
           <button class="roadmap-step" type="button" data-module="signup">
             <span class="step-num">02</span>
-            <div class="step-text"><strong>Sign up</strong><small>#module/signup</small></div>
+            <div class="step-text"><strong>Sign up &amp; KYC</strong><small>4 onboarding steps</small></div>
           </button>
           <span class="step-separator" aria-hidden="true">→</span>
           <button class="roadmap-step" type="button" data-module="profile">
             <span class="step-num">03</span>
-            <div class="step-text"><strong>Profile & Account</strong><small>#module/profile</small></div>
+            <div class="step-text"><strong>Profile &amp; 2FA</strong><small>Settings, Plans &amp; Security</small></div>
           </button>
           <span class="step-separator" aria-hidden="true">→</span>
-          <button class="roadmap-step step-unlocked" type="button" data-module="wallet" aria-label="Open Wallet & Dashboard guide">
+          <button class="roadmap-step step-unlocked" type="button" data-module="wallet">
             <span class="step-num">04</span>
-            <div class="step-text"><strong>Wallet & Dashboard</strong><small>#module/wallet</small></div>
+            <div class="step-text"><strong>Wallet &amp; Dashboard</strong><small>Deposits, Transfers &amp; MT5</small></div>
           </button>
         </div>
       </div>
@@ -303,273 +140,214 @@
       <div class="toolbar">
         <label class="search-box">
           <span aria-hidden="true">⌕</span>
-          <input id="searchInput" type="search" placeholder="Search User manual steps, fields, rules, or limits (e.g. 10MB, 2FA, MT5, Swift)" autocomplete="off" aria-label="Search User manual">
+          <input id="searchInput" type="search" placeholder="Search User guides (e.g. KYC, 2FA, Deposit, Withdraw, Transfer, MT5, Bank)" autocomplete="off" aria-label="Search User guides">
         </label>
         <div class="role-switch">
           <button class="switch-button selected" data-view="user">User</button>
-          <button class="switch-button" data-view="b2b">B2B</button>
           <button class="switch-button" data-view="admin">Admin</button>
         </div>
       </div>
 
       <div class="module-grid" id="moduleGrid" aria-live="polite"></div>
-      <div class="empty-state" id="emptyState" hidden><h2>No matching guides</h2><p>Try another keyword such as <code>KYC</code>, <code>2FA</code>, <code>MT5</code>, or <code>Deposit</code>.</p></div>
+      <div class="empty-state" id="emptyState" hidden><h2>No matching guides</h2><p>Try searching another keyword such as <code>KYC</code>, <code>2FA</code>, <code>MT5</code>, or <code>Deposit</code>.</p></div>
 
-      <!-- Contextual User FAQ Strip -->
+      <!-- Helpful User FAQs at the bottom of User Guide -->
       <section class="overview-faq-panel user-inline-faq">
         <div class="section-head-split">
           <div>
-            <p class="eyebrow">USER MANUAL · FREQUENTLY ASKED QUESTIONS</p>
-            <h2>Common User Questions About Onboarding & Wallet</h2>
+            <p class="eyebrow">USER HELP · COMMON QUESTIONS</p>
+            <h2>Questions New Users Ask Most</h2>
           </div>
-          <a href="#faq" class="pill-action" data-view="faq">Open Full FAQ Hub →</a>
+          <a href="#faq" class="pill-action" data-view="faq">See All FAQs →</a>
         </div>
         <div class="faq-accordion-list" id="userInlineFaqList"></div>
       </section>
     </section>
 
-    <!-- ==================== B2B & IB PARTNER MANUAL ==================== -->
-    <section class="guide-view" id="b2bView" hidden>
-      <div class="guide-heading wide-heading">
-        <button class="back-link" data-view="home">← Back to Overview</button>
-        <p class="eyebrow">TRACK 02 · INSTITUTIONAL & INTRODUCING BROKER SPECIFICATION</p>
-        <h1>B2B Partner, Account Tiers & IB Framework</h1>
-        <p>Commercial and operational blueprint detailing Zyvest's B2B Introducing Broker hierarchy, account plan specifications, payment rails, and operational SLAs.</p>
+    <!-- ==================== MORE INFORMATION (SIMPLE FLOW DIAGRAM + SCREENSHOT GALLERY) ==================== -->
+    <section class="guide-view" id="moreInfoView" hidden>
+      <div class="guide-heading">
+        <button class="back-link" data-view="home">← Back to Home</button>
+        <p class="eyebrow">MORE INFORMATION · COMPLETE BEGINNER GUIDE</p>
+        <h1>How Zyvest Works From Start to Finish</h1>
+        <p>If you are visiting Zyvest for the very first time, this page explains the entire user flow using a simple visual diagram and real platform screens—so you know exactly what happens at every stage.</p>
       </div>
 
-      <div class="b2b-kpi-strip">
-        <article class="b2b-kpi-card">
-          <span class="kpi-label">B2B Hierarchy Model</span>
-          <strong>Main IB → Sub-IB → Direct Clients</strong>
-          <p>Multi-tier attribution tracking volume in lots, USD turnover, and automated rebate settlements.</p>
-        </article>
-        <article class="b2b-kpi-card">
-          <span class="kpi-label">Supported Execution Tiers</span>
-          <strong>Copier · Standard · Raw ECN · VIP</strong>
-          <p>Spreads starting from <code>0.0 pips</code> with configurable leverage bands from <code>1:100</code> up to <code>1:500</code>.</p>
-        </article>
-        <article class="b2b-kpi-card">
-          <span class="kpi-label">Compliance & Treasury</span>
-          <strong>100% Proof-Backed Ledger</strong>
-          <p>Every Fiat/Crypto deposit requires 10MB proof audit; pending payouts segregate into Approval in Progress holds.</p>
-        </article>
-      </div>
-
-      <section class="spec-panel">
+      <!-- Visual End-to-End Flow Diagram -->
+      <section class="spec-panel flow-diagram-panel">
         <div class="section-head-split">
           <div>
-            <p class="eyebrow">B2B ACCOUNT PLAN MATRIX</p>
-            <h2>Trading Account Specifications & Institutional Conditions</h2>
-            <p class="section-sub">Standardized pricing, spread ranges, and capital thresholds across Zyvest MT5 execution tiers.</p>
+            <p class="eyebrow">VISUAL FLOW DIAGRAM</p>
+            <h2>Your 5-Step Journey on Zyvest</h2>
+            <p class="section-sub">Click any stage below to understand what happens on screen and what you need to do next.</p>
           </div>
-          <button type="button" class="pill-action" id="b2bOpenPlanModalBtn">Launch Plan Chooser Demo →</button>
         </div>
-        <div class="b2b-table-wrap">
-          <table class="b2b-spec-table">
-            <thead>
-              <tr>
-                <th>Plan Tier</th>
-                <th>Target Audience</th>
-                <th>Spread Range</th>
-                <th>Max Leverage</th>
-                <th>Min Deposit</th>
-                <th>Commission Model</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Copier Group</strong></td>
-                <td>Copy trading followers &amp; master strategy syndicates</td>
-                <td><code>0.0 – 1.2 pips</code></td>
-                <td><code>1:500</code></td>
-                <td><code>$100</code></td>
-                <td><code>$3.00 / lot</code></td>
-              </tr>
-              <tr>
-                <td><strong>Standard Account</strong></td>
-                <td>Discretionary retail &amp; new traders</td>
-                <td><code>1.0 – 1.8 pips</code></td>
-                <td><code>1:500</code></td>
-                <td><code>$50</code></td>
-                <td>Zero Commission</td>
-              </tr>
-              <tr>
-                <td><strong>Raw Spread (ECN)</strong></td>
-                <td>Scalpers, algorithmic EAs &amp; active day traders</td>
-                <td><code>From 0.0 pips</code></td>
-                <td><code>1:500</code></td>
-                <td><code>$200</code></td>
-                <td><code>$3.50 / lot / side</code></td>
-              </tr>
-              <tr>
-                <td><strong>VIP / Institutional</strong></td>
-                <td>B2B desks, money managers &amp; high-volume clients</td>
-                <td><code>From 0.0 pips</code></td>
-                <td><code>1:200</code></td>
-                <td><code>$10,000</code></td>
-                <td>Custom Volume Rebates</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <div class="arch-nodes-row" id="archNodesRow"></div>
+        <div class="arch-inspector" id="archInspector" aria-live="polite"></div>
       </section>
 
+      <!-- Key Rules in Plain English -->
       <section class="spec-panel">
         <div class="section-head-split">
           <div>
-            <p class="eyebrow">B2B PARTNER OPERATIONS</p>
-            <h2>IB Registration Modes, Approval & Commission Controls</h2>
+            <p class="eyebrow">GOOD TO KNOW</p>
+            <h2>Important Things Every New User Should Know</h2>
+            <p class="section-sub">Quick explanations in plain everyday language so nothing catches you by surprise.</p>
           </div>
-          <a href="#admin/ib" class="pill-action" data-admin-shortcut="ib">Inspect Admin IB Module →</a>
         </div>
-        <div class="b2b-cards-3">
-          <article class="b2b-feature-card">
-            <span class="module-step-badge">IB Registration Modes</span>
-            <h3>Public · Private · Restricted</h3>
-            <p>B2B IB Types support <strong>Public</strong> self-application, <strong>Private</strong> invite-only onboarding, and <strong>Restricted</strong> back-office assignment so compliance controls partner enrollment.</p>
+        <div class="simple-rules-grid">
+          <article class="simple-rule-card">
+            <span class="rule-badge">01 · Identity Check</span>
+            <h3>Why Wallet Is Locked Until Approval</h3>
+            <p>After signing up and uploading your ID (Passport, Aadhar, Voter ID, or PAN up to 10 MB), your profile says <strong>"Submission Under Review"</strong>. Once approved, Deposit, Withdraw, Transfer, and MT5 unlock automatically.</p>
           </article>
-          <article class="b2b-feature-card">
-            <span class="module-step-badge">Activation Guardrail</span>
-            <h3>Levels &amp; Symbols Validation</h3>
-            <p>An IB Type cannot switch from <em>Disabled</em> to <em>Enabled</em> until commission tier levels and eligible trading symbols are explicitly configured and saved.</p>
+          <article class="simple-rule-card">
+            <span class="rule-badge">02 · Security Gate</span>
+            <h3>Mandatory 2FA Screen After Login</h3>
+            <p>When you sign in without 2FA enabled, Zyvest protects your money with a <strong>"2FA not enabled"</strong> screen. Choose either a <strong>6-digit email code</strong> or an <strong>Authenticator App</strong> before entering the Dashboard.</p>
           </article>
-          <article class="b2b-feature-card">
-            <span class="module-step-badge">Treasury Integration</span>
-            <h3>Segregated IB Payout Queue</h3>
-            <p>IB commission balances and client trading rebates are tracked separately under <strong>Total IB Withdraw</strong> and <strong>Pending IB Withdraw</strong> on the Admin Dashboard.</p>
+          <article class="simple-rule-card">
+            <span class="rule-badge">03 · Balance Clarity</span>
+            <h3>Withdrawable Balance vs. Total Balance</h3>
+            <p><strong>Withdrawable Balance</strong> is free wallet cash ready for withdrawal or transfer right now. <strong>Total Balance (MT5 + Wallet)</strong> combines both your main wallet and money inside MT5 trading accounts.</p>
+          </article>
+          <article class="simple-rule-card">
+            <span class="rule-badge">04 · Deposit Proofs</span>
+            <h3>Proof Upload &amp; File Limits</h3>
+            <p>Whenever you submit a Fiat or Crypto deposit or link a Bank Account, attach a clear screenshot or receipt in <strong>JPEG, PNG, or PDF</strong> format (maximum <strong>10 MB per file</strong>) so the finance team can verify it quickly.</p>
           </article>
         </div>
       </section>
 
-      <section class="overview-faq-panel">
+      <!-- Visual Screen Walkthrough Using Uploaded Figma / UAT Screenshots -->
+      <section class="spec-panel">
         <div class="section-head-split">
           <div>
-            <p class="eyebrow">B2B & IB FAQ</p>
-            <h2>Partner & Institutional Questions</h2>
+            <p class="eyebrow">VISUAL SCREEN GUIDE</p>
+            <h2>Inside Zyvest: Real Screen Walkthrough</h2>
+            <p class="section-sub">Click any screen below to view it full size alongside its explanation.</p>
           </div>
-          <a href="#faq/b2b" class="pill-action" data-faq-cat="b2b">Filter B2B FAQs →</a>
         </div>
-        <div class="faq-accordion-list" id="b2bInlineFaqList"></div>
+        <div class="visual-gallery-grid" id="moreInfoGalleryGrid"></div>
       </section>
     </section>
 
-    <!-- ==================== ADMIN OPERATIONS VIEW ==================== -->
+    <!-- ==================== ADMIN GUIDES (ADMIN-ONLY INFORMATION) ==================== -->
     <section class="guide-view admin-view" id="adminView" hidden>
       <figure class="admin-reference">
-        <img src="./screenshots/admin-dashboard-reference.png" alt="Zyvest Admin dashboard showing activity charts and platform metric cards" data-fallback-title="Zyvest Admin Dashboard Reference" data-fallback-sub="Activity Chart · Net Revenue Chart · 17 Platform Operational KPIs">
-        <figcaption>Zyvest Admin dashboard reference with charts and platform metrics. The 3 × 3 cards below explain its navigation areas and separate deep links.</figcaption>
+        <img src="./screenshots/admin-dashboard-reference.png" alt="Zyvest Admin dashboard showing activity charts and platform metric cards" data-fallback-title="Zyvest Admin Dashboard Reference" data-fallback-sub="Activity Chart · Net Revenue Chart · Platform Metric Cards">
+        <figcaption>Zyvest Admin dashboard reference showing activity charts and platform metrics. Choose any area card below to open its guide.</figcaption>
       </figure>
       <div class="guide-heading admin-heading">
-        <button class="back-link" data-view="home">← Back to Overview</button>
-        <p class="eyebrow">TRACK 03 · BACK-OFFICE GOVERNANCE</p>
+        <button class="back-link" data-view="home">← Back to Home</button>
+        <p class="eyebrow">ADMIN GUIDE</p>
         <h1>Zyvest Admin Dashboard</h1>
-        <p>This manual explains the administrator modules and audit metrics on the Zyvest platform. Click any card below to inspect fields, filters, and workflows.</p>
+        <p>This section explains every administrator area shown in the Admin navigation so staff can review metrics, customer KYC, deposits/withdrawals, support tickets, and IB records.</p>
       </div>
       <section class="admin-functions" aria-labelledby="adminFunctionsTitle">
         <div class="admin-functions-heading">
-          <p class="eyebrow">ADMIN WEBSITE AREAS</p>
+          <p class="eyebrow">ADMIN AREAS</p>
           <h2 id="adminFunctionsTitle">Dashboard functions</h2>
-          <p>Choose an area to inspect back-office controls or share its separate URL hash.</p>
+          <p>Select an area below to view detailed explanations.</p>
         </div>
         <div class="admin-function-grid">
           <button class="admin-function-card dashboard-function-card" type="button" data-admin-area="dashboard" aria-haspopup="dialog">
-            <img class="admin-card-preview" src="./screenshots/admin-dashboard-reference.png" alt="" data-fallback-title="Dashboard Charts & KPIs" data-fallback-sub="Activity · Revenue · Withdrawals">
+            <img class="admin-card-preview" src="./screenshots/admin-dashboard-reference.png" alt="" data-fallback-title="Dashboard Overview" data-fallback-sub="Charts &amp; 17 Metrics">
             <span class="admin-card-number">01</span>
             <span class="admin-card-title">Dashboard</span>
-            <span class="admin-card-summary">See the dashboard charts and the 17 live operational metrics. (#admin/dashboard)</span>
+            <span class="admin-card-summary">See the dashboard charts and all operational metrics shown on the overview screen.</span>
           </button>
           <button class="admin-function-card" type="button" data-admin-area="customers" aria-haspopup="dialog">
             <span class="admin-card-number">02</span>
             <span class="admin-card-title">Customers</span>
-            <span class="admin-card-summary">User Management, KYC Verification, Bank Audit &amp; MT5 records. (#admin/customers)</span>
+            <span class="admin-card-summary">Review User Management, KYC Verification, Bank Accounts, and MT5 account records.</span>
           </button>
           <button class="admin-function-card" type="button" data-admin-area="transactions" aria-haspopup="dialog">
             <span class="admin-card-number">03</span>
             <span class="admin-card-title">Transactions</span>
-            <span class="admin-card-summary">Review All Wallets, pending deposits, withdrawals, and transfers. (#admin/transactions)</span>
+            <span class="admin-card-summary">Review All Wallets along with pending deposits, withdrawals, and internal transfers.</span>
           </button>
           <button class="admin-function-card" type="button" data-admin-area="support" aria-haspopup="dialog">
             <span class="admin-card-number">04</span>
             <span class="admin-card-title">Support</span>
-            <span class="admin-card-summary">Review ticket statuses, filters, priorities, and ticket creation. (#admin/support)</span>
+            <span class="admin-card-summary">Review ticket statuses, priority filters, ticket columns, and how to create a ticket.</span>
           </button>
           <button class="admin-function-card" type="button" data-admin-area="ib" aria-haspopup="dialog">
             <span class="admin-card-number">05</span>
             <span class="admin-card-title">IB</span>
-            <span class="admin-card-summary">Browse IB Management, IB Type, and Clients guides. (#admin/ib)</span>
+            <span class="admin-card-summary">Browse IB Management, IB Type configuration, and linked Clients guides.</span>
           </button>
           <button class="admin-function-card" type="button" data-admin-area="bonus" aria-haspopup="dialog">
             <span class="admin-card-number">06</span>
             <span class="admin-card-title">Bonus</span>
-            <span class="admin-card-summary">Admin guide update coming soon. (#admin/bonus)</span>
+            <span class="admin-card-summary">Admin guide update coming soon.</span>
           </button>
           <button class="admin-function-card" type="button" data-admin-area="user-levels" aria-haspopup="dialog">
             <span class="admin-card-number">07</span>
             <span class="admin-card-title">User Levels</span>
-            <span class="admin-card-summary">Admin guide update coming soon. (#admin/user-levels)</span>
+            <span class="admin-card-summary">Admin guide update coming soon.</span>
           </button>
           <button class="admin-function-card" type="button" data-admin-area="settings" aria-haspopup="dialog">
             <span class="admin-card-number">08</span>
             <span class="admin-card-title">Settings</span>
-            <span class="admin-card-summary">Admin guide update coming soon. (#admin/settings)</span>
+            <span class="admin-card-summary">Admin guide update coming soon.</span>
           </button>
           <button class="admin-function-card" type="button" data-admin-area="tools" aria-haspopup="dialog">
             <span class="admin-card-number">09</span>
             <span class="admin-card-title">Tools</span>
-            <span class="admin-card-summary">Admin guide update coming soon. (#admin/tools)</span>
+            <span class="admin-card-summary">Admin guide update coming soon.</span>
           </button>
         </div>
       </section>
       <div class="role-switch switch-bottom">
         <button class="switch-button" data-view="user">User</button>
-        <button class="switch-button" data-view="b2b">B2B</button>
         <button class="switch-button selected" data-view="admin">Admin</button>
       </div>
     </section>
 
-    <!-- ==================== DEDICATED FAQ HUB ==================== -->
+    <!-- ==================== FAQ HUB ==================== -->
     <section class="guide-view" id="faqView" hidden>
-      <div class="guide-heading wide-heading">
-        <button class="back-link" data-view="home">← Back to Overview</button>
-        <p class="eyebrow">KNOWLEDGE BASE · FIRST-TIME USER & B2B PERSPECTIVE</p>
-        <h1>Frequently Asked Questions About Zyvest</h1>
-        <p>Every common question an unknown user, trader, or B2B partner might ask—covering onboarding locks, 2FA security, Wallet balance math, MT5 provisioning, and IB governance.</p>
+      <div class="guide-heading">
+        <button class="back-link" data-view="home">← Back to Home</button>
+        <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+        <h1>Everything You Want to Know About Zyvest</h1>
+        <p>Clear, jargon-free answers written from a first-time user's perspective—covering account creation, identity verification, 2FA security, Wallet balances, bank transfers, and MT5 accounts.</p>
       </div>
 
       <div class="faq-controls-bar">
         <label class="search-box">
           <span aria-hidden="true">⌕</span>
-          <input id="faqSearchInput" type="search" placeholder="Search FAQs (e.g. withdrawable, OTP expired, 2FA, Copier Group, Swift, 10MB)" autocomplete="off" aria-label="Search FAQs">
+          <input id="faqSearchInput" type="search" placeholder="Search questions (e.g. withdrawable, OTP expired, 2FA, deposit proof, MT5, bank)" autocomplete="off" aria-label="Search FAQ">
         </label>
-        <div class="faq-category-pills" id="faqCategoryPills" role="tablist" aria-label="FAQ categories">
-          <button type="button" class="faq-cat-pill active" data-faq-filter="all">All Topics</button>
-          <button type="button" class="faq-cat-pill" data-faq-filter="onboarding">Onboarding &amp; KYC</button>
-          <button type="button" class="faq-cat-pill" data-faq-filter="security">2FA &amp; Profile</button>
-          <button type="button" class="faq-cat-pill" data-faq-filter="wallet">Wallet &amp; Treasury</button>
-          <button type="button" class="faq-cat-pill" data-faq-filter="b2b">MT5 &amp; B2B / IB</button>
+        <div class="faq-category-pills" role="tablist" aria-label="FAQ topics">
+          <button type="button" class="faq-cat-pill active" data-faq-filter="all">All Questions</button>
+          <button type="button" class="faq-cat-pill" data-faq-filter="onboarding">Getting Started &amp; KYC</button>
+          <button type="button" class="faq-cat-pill" data-faq-filter="security">Security, 2FA &amp; Profile</button>
+          <button type="button" class="faq-cat-pill" data-faq-filter="wallet">Wallet, Deposits &amp; Withdrawals</button>
+          <button type="button" class="faq-cat-pill" data-faq-filter="trading">MT5 &amp; Trading Accounts</button>
         </div>
       </div>
 
       <div class="faq-accordion-list faq-hub-list" id="faqHubList"></div>
-      <div class="empty-state" id="faqEmptyState" hidden><h2>No matching questions</h2><p>Try searching another term or select "All Topics".</p></div>
+      <div class="empty-state" id="faqEmptyState" hidden><h2>No matching questions</h2><p>Try another keyword or click "All Questions".</p></div>
     </section>
   </main>
 
   <footer>
     <div class="footer-signature">
       <span class="footer-brand"><span class="brand-mark">z</span> zyvest</span>
-      <span class="footer-tagline">B2B Documentation · Architecture &amp; User Manual</span>
+      <span class="footer-tagline">Website Help Center · User &amp; Admin Documentation</span>
     </div>
     <div class="footer-links">
-      <a href="#overview" data-route="overview">Overview</a>
-      <a href="#architecture" data-route="architecture">Architecture</a>
-      <a href="#user" data-route="user">User Manual</a>
-      <a href="#b2b" data-route="b2b">B2B &amp; IB</a>
+      <a href="#home" data-route="home">Home</a>
+      <a href="#user" data-route="user">User guides</a>
+      <a href="#admin" data-route="admin">Admin guides</a>
+      <a href="#more-info" data-route="more-info">More information</a>
       <a href="#faq" data-route="faq">FAQ</a>
     </div>
-    <span>© <span id="year"></span> Zyvest Capital · Zero-API Offline Manual</span>
+    <span>© <span id="year"></span> Zyvest Capital</span>
   </footer>
 
-  <script src="./script.js?v=b2b-v4-20261205"></script>
+  <script src="./script.js?v=clean-help-20261205"></script>
 </body>
 </html>
