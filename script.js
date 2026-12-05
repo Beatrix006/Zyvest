@@ -720,10 +720,357 @@ const adminAreas = {
   tools: { title: 'Tools', comingSoon: true }
 };
 
+const routeDirectoryData = [
+  { scope: 'Blueprint', title: 'End-to-End Platform Architecture', desc: 'Interactive 5-layer system blueprint & user account lifecycle matrix for first-time visitors.', hash: '#architecture', action: 'Open Architecture →' },
+  { scope: 'Client Track', title: '01 · Authentication & Login Manual', desc: 'Email/password sign-in, Google OAuth routing, and password reset rules.', hash: '#module/login', action: 'Open Login Guide →' },
+  { scope: 'Client Track', title: '02 · 4-Step Onboarding & KYC Manual', desc: 'Registration, 2:28 Email OTP, 3-stage KYC (10MB), Nominee, and Pending Review.', hash: '#module/signup', action: 'Open Signup Guide →' },
+  { scope: 'Client Track', title: '03 · Profile, Account Types & 2FA', desc: 'Locked compliance fields, Display Name edits, Copier Group plans, Mail & App 2FA.', hash: '#module/profile', action: 'Open Profile Guide →' },
+  { scope: 'Client Track', title: '04 · Wallet, Dashboard & Treasury', desc: 'Withdrawable Balance, Deposit/Withdraw, P2P Transfer, MT5, Bank Connect & USDT.', hash: '#module/wallet', action: 'Open Wallet Guide →' },
+  { scope: 'B2B Partner', title: 'B2B Tiers & IB Framework', desc: 'Introducing Broker hierarchy, Copier/Standard/ECN/VIP specs, and partner rules.', hash: '#b2b', action: 'Open B2B Blueprint →' },
+  { scope: 'Governance', title: 'Admin Back-Office & Audit Manual', desc: '17 Dashboard KPIs, Customer KYC audit, Wallet/MT5 queues, Support & IB controls.', hash: '#admin', action: 'Open Admin Guide →' },
+  { scope: 'Knowledge Base', title: 'User & B2B FAQ Hub (21 Questions)', desc: 'Answers written for unknown users on locks, balance math, 2FA gates & IB tiers.', hash: '#faq', action: 'Browse All FAQs →' },
+  { scope: 'Zero-API Demo', title: 'Offline Login → 2FA → Dashboard Demo', desc: 'Live client-side interactive simulation with zero backend calls or UAT links.', hash: '#demo', action: 'Launch Offline Demo ▶' }
+];
+
+const architectureLayers = [
+  {
+    id: 'layer-auth',
+    layer: 'LAYER 01',
+    title: 'Identity & KYC Onboarding',
+    subtitle: 'Login, 2:28 OTP, 3-Stage KYC & Nominee',
+    route: '#module/signup',
+    summary: 'Every unknown visitor starts here. Accounts are created via standard credentials or Google OAuth, verified via a 2:28 Email OTP, and queued for compliance review.',
+    components: [
+      'Login Screen: Email/password, Google OAuth matching, Forgot Password reset link, language switcher.',
+      'Step 1 (Sign up & OTP): Full Name, Email, optional Phone/Referral Code, Password & Terms -> 6-digit OTP (2:28 countdown).',
+      'Step 2 (3-Stage KYC): Personal Details + Government ID upload (Passport, Aadhar, Voter ID, PAN <= 10MB JPEG/PNG/PDF) + Face Scan.',
+      'Step 3 (Nominee) & Step 4 (Pending Review): Optional emergency authorization followed by Submission Under Review.'
+    ],
+    rules: [
+      'Any KYC/Nominee step can use "Skip for Now", keeping Wallet financial actions locked until Admin approval.',
+      'Approved status unlocks Wallet; Rejected status displays exact reason + document correction loop.',
+      'Direct links: #module/login · #module/signup · #module/signup/kyc'
+    ]
+  },
+  {
+    id: 'layer-2fa',
+    layer: 'LAYER 02',
+    title: 'Mandatory 2FA Security Gate',
+    subtitle: '"2FA Not Enabled" Check & Session Audit',
+    route: '#module/profile',
+    summary: 'Immediately after login, users without active 2FA encounter the mandatory "2FA not enabled" security gate protecting funds and trading terminals.',
+    components: [
+      'Channel 1 — Generate new code with mail: Sends a time-bound 6-digit passcode to registered Mail ID.',
+      'Channel 2 — Open authenticator app: Displays QR code + manual secret key for Google Authenticator / Authy TOTP.',
+      'Manage Profile Locks: Full Name, DOB, Address, Country, Phone, Email show Lock Icon; Display Name has inline Edit Icon.',
+      'Login History & Change Password: Full timestamp, IP address, and device session trail.'
+    ],
+    rules: [
+      'Withdrawals and sensitive security edits remain protected behind verified 2FA.',
+      'Locked legal KYC fields can only be renewed via the KYC "Re-Setup" workflow.',
+      'Direct links: #module/profile · #demo (test the 2FA gate live)'
+    ]
+  },
+  {
+    id: 'layer-wallet',
+    layer: 'LAYER 03',
+    title: 'Dashboard & Treasury Wallet',
+    subtitle: 'Balances, Deposit, Withdraw, P2P & Bank Connect',
+    route: '#module/wallet',
+    summary: 'Unified financial command center separating unencumbered Withdrawable Balance from combined MT5 equity and pending Approval holds.',
+    components: [
+      'Balance Engine: Withdrawable Balance vs. Total Balance (MT5 + Wallet), Total Bonus / Unused Bonus, Approval in Progress.',
+      'Deposit Engine: Deposit To Wallet (Fiat/Crypto) & Deposit To MT5 (Fiat/Crypto/Move Funds to MT5) + 10MB proof upload.',
+      'Withdraw Engine: Withdraw from Wallet or MT5 with live balance checks moving payouts into Approval in Progress.',
+      'P2P Transfer & Payout Rails: "Find User" recipient card verification, Bank Account Connect (/add_bank), and USDT Address whitelist.'
+    ],
+    rules: [
+      'From Bank uses verified cards in My Bank Accounts; To Bank targets Zyvest Admin receiving accounts.',
+      'Proof attachments strictly accept JPEG, PNG, or PDF up to 10MB each.',
+      'Direct links: #module/wallet · #demo'
+    ]
+  },
+  {
+    id: 'layer-mt5',
+    layer: 'LAYER 04',
+    title: 'MT5 Execution & Account Plans',
+    subtitle: 'Live/Demo Terminals, Copier Group & PAMM',
+    route: '#b2b',
+    summary: 'Trading execution layer hosting MetaTrader 5 Live and Demo accounts configured through the "Choose a plan that is right for you" tier engine.',
+    components: [
+      'Account Plans: Copier Group (0.0-1.2 pips, 1:500), Standard (1.0-1.8 pips), Raw Spread ECN (0.0+), and VIP Institutional (1:200).',
+      'Create MT5 Modal: Provision Live or Demo accounts with selectable leverage (100, 200, 300, 500) and Initial Deposit.',
+      'Internal MT5 Rebalancing: Zero-fee Move Funds to MT5 and MT5-to-MT5 internal transfers.',
+      'Overall Profit/Loss Panel: Real-time Floating PnL, Net Realized PnL, and Open Position telemetry.'
+    ],
+    rules: [
+      'Active MT5 equity counts toward Total Balance (MT5 + Wallet) while margin holds stay excluded from Withdrawable Balance.',
+      'Copier Group automatically mirrors subscribed master trader strategies on the Copier module.',
+      'Direct links: #b2b · #module/profile'
+    ]
+  },
+  {
+    id: 'layer-b2b',
+    layer: 'LAYER 05',
+    title: 'B2B IB Network & Admin Audit',
+    subtitle: 'IB Tiers, Compliance Queue & Support Tickets',
+    route: '#admin',
+    summary: 'Governance and B2B partner layer enabling Introducing Broker onboarding, rebate distribution, KYC/transaction approvals, and multi-team Support.',
+    components: [
+      'Admin Dashboard: Activity & Net Revenue charts plus 17 live operational counters (Pending Deposit/Withdraw, KYC Unverified, Open Tickets).',
+      'Transactions Queue: Separate operational auditing across All Wallets, Wallet/MT5 Deposits, Withdrawals, and Internal Transfers.',
+      'B2B IB Management & Types: Main IB / Sub-IB tracking, Public/Private/Restricted registration, reward conditions & symbol assignment.',
+      'Support Escalation Desk: Ticket list with Status, Priority (High/Critical), Team assignment, and ticket creation for target users.'
+    ],
+    rules: [
+      'IB Types cannot become Enabled until both tier levels and trading symbols are configured.',
+      'Admins audit attached 10MB Deposit & Bank Connect proof documents before approving ledger status transitions.',
+      'Direct links: #b2b · #admin · #admin/ib'
+    ]
+  }
+];
+
+const zyvestFaqs = [
+  {
+    id: 'faq-new-user-journey',
+    category: 'onboarding',
+    categoryLabel: 'Onboarding & KYC',
+    modules: ['login', 'signup'],
+    featured: true,
+    q: 'I am completely new to Zyvest — what is the exact step-by-step path from signup to trading?',
+    a: '1) Register on Sign Up (or via Google) and verify your 6-digit Email OTP within 2:28. 2) Complete KYC (Personal Details, Government ID upload in JPEG/PNG/PDF up to 10MB, and Face Verification) plus optional Nominee Details. 3) Wait on "Submission Under Review" until Compliance approves your account. 4) Log in and pass the "2FA not enabled" gate (Email OTP or Authenticator app). 5) Enter your Dashboard/Wallet to connect a bank account, deposit funds, create an MT5 Live/Demo account, and start trading.',
+    linkHash: '#architecture',
+    linkLabel: 'Study Full Architecture Blueprint'
+  },
+  {
+    id: 'faq-wallet-locked-pending',
+    category: 'onboarding',
+    categoryLabel: 'Onboarding & KYC',
+    modules: ['signup', 'wallet'],
+    featured: true,
+    q: 'Why can I log into my Dashboard while my Wallet and Deposit/Withdraw buttons remain locked?',
+    a: 'If your account status is "Pending" (Submission Under Review) or you clicked "Skip for Now" during KYC Document/Face Verification, Zyvest allows read-only access to the Dashboard status tracker while restricting capital movement. Once back-office compliance approves your KYC, the full Wallet (/user_wallet), Deposit, Withdraw, P2P Transfer, and Live MT5 provisioning unlock automatically.',
+    linkHash: '#module/signup/admin-approval',
+    linkLabel: 'View Step 4 · Pending KYC Rules'
+  },
+  {
+    id: 'faq-2fa-gate',
+    category: 'security',
+    categoryLabel: '2FA & Profile',
+    modules: ['login', 'profile'],
+    featured: true,
+    q: 'Right after signing in I see a "2FA not enabled" screen — can I skip it, and which option should I pick?',
+    a: 'No, Two-Factor Authentication acts as a mandatory security gate before sensitive dashboard and capital controls are unlocked. You have two options: "Generate new code with mail" (quickest if you want a 6-digit OTP emailed directly to your registered Mail ID) or "Open authenticator app" (recommended for permanent security—scan the QR code or copy the setup key into Google Authenticator, Microsoft Authenticator, or Authy).',
+    linkHash: '#demo',
+    linkLabel: 'Test 2FA Gate in Offline Simulator'
+  },
+  {
+    id: 'faq-withdrawable-vs-total',
+    category: 'wallet',
+    categoryLabel: 'Wallet & Treasury',
+    modules: ['wallet'],
+    featured: true,
+    q: 'Why is my "Withdrawable Balance" lower than my "Total Balance (MT5 + Wallet)"?',
+    a: '"Total Balance (MT5 + Wallet)" is your combined equity across your central Zyvest wallet and every MetaTrader 5 trading terminal (including active margin and trading credits). "Withdrawable Balance" shows only unencumbered, liquid wallet cash available for immediate payout or transfer—after subtracting active MT5 margin holds, open trade risk, pending withdrawal holds ("Approval in Progress"), and unvested bonuses.',
+    linkHash: '#module/wallet',
+    linkLabel: 'Inspect Balance Calculation Rules'
+  },
+  {
+    id: 'faq-approval-in-progress',
+    category: 'wallet',
+    categoryLabel: 'Wallet & Treasury',
+    modules: ['wallet'],
+    featured: true,
+    q: 'What happens to my money when I click Submit on Withdraw and see it under "Approval in Progress"?',
+    a: 'Submitting a withdrawal immediately reserves the requested amount out of your Withdrawable Balance and places it into the "Approval in Progress" escrow counter. This prevents accidental double-spending or over-leveraging while the Zyvest finance & compliance team audits your destination Bank Account or USDT address and executes the payout.',
+    linkHash: '#module/wallet',
+    linkLabel: 'View Withdrawal Escrow Flow'
+  },
+  {
+    id: 'faq-b2b-ib-model',
+    category: 'b2b',
+    categoryLabel: 'MT5 & B2B / IB',
+    modules: ['profile', 'wallet'],
+    featured: true,
+    q: 'How does Zyvest\'s B2B Introducing Broker (IB) program and Copier Group work?',
+    a: 'Zyvest supports a multi-tier B2B hierarchy (Main IB -> Sub-IB -> Linked Clients) with Public, Private, or Restricted registration modes. IB partners earn rebates tracked across direct client counts, trading volume in Lots, and trading volume in USD. On the trading side, the "Copier Group" Account Type offers floating spreads of 0.0-1.2 pips and leverage up to 1:500 specifically for copy trading syndicates.',
+    linkHash: '#b2b',
+    linkLabel: 'Open B2B & IB Framework'
+  },
+  {
+    id: 'faq-otp-expired',
+    category: 'onboarding',
+    categoryLabel: 'Onboarding & KYC',
+    modules: ['signup'],
+    featured: false,
+    q: 'My Email OTP 2:28 countdown timer ran out before I entered the code — what should I do?',
+    a: 'Your account is not blocked. Directly underneath the 6-digit OTP field on the "Please verify your email" page, click "Resend OTP" to invalidate the expired code and receive a fresh 6-digit verification passcode.',
+    linkHash: '#module/signup/step-1',
+    linkLabel: 'View Step 1 · Sign up & OTP'
+  },
+  {
+    id: 'faq-kyc-docs-limits',
+    category: 'onboarding',
+    categoryLabel: 'Onboarding & KYC',
+    modules: ['signup'],
+    featured: false,
+    q: 'Which identity documents are accepted for KYC and why did my file upload fail?',
+    a: 'Zyvest supports Passport, Aadhar Card, Voter ID, PAN Card, and additional searchable government IDs via the document dropdown search bar. Uploads fail only when a file violates format or size limits: strictly use JPEG, PNG, or PDF under 10 MB.',
+    linkHash: '#module/signup/kyc',
+    linkLabel: 'View Step 2 · KYC Requirements'
+  },
+  {
+    id: 'faq-kyc-rejected',
+    category: 'onboarding',
+    categoryLabel: 'Onboarding & KYC',
+    modules: ['signup', 'login'],
+    featured: false,
+    q: 'What if Compliance rejects my KYC submission? Do I need to create a brand-new account?',
+    a: 'No, never create a duplicate account. Sign back in with your original email/Google account—Zyvest routes Rejected accounts to a banner explaining the exact rejection reason and opens a direct correction & document resubmission workflow.',
+    linkHash: '#module/signup/admin-approval',
+    linkLabel: 'View Rejection & Resubmission Flow'
+  },
+  {
+    id: 'faq-google-oauth-routing',
+    category: 'onboarding',
+    categoryLabel: 'Onboarding & KYC',
+    modules: ['login', 'signup'],
+    featured: false,
+    q: 'Why did clicking "Google Sign In" route me into Sign up instead of my Dashboard?',
+    a: 'If the verified Google email matches an existing Zyvest user, login routes directly to your account state (Dashboard or Pending review). If your Google email is brand new on Zyvest, the consent screen authorizes sharing your name & profile picture and automatically starts Step 1/Step 2 onboarding.',
+    linkHash: '#module/login',
+    linkLabel: 'View Login Routing Rules'
+  },
+  {
+    id: 'faq-profile-locks',
+    category: 'security',
+    categoryLabel: '2FA & Profile',
+    modules: ['profile'],
+    featured: false,
+    q: 'Why can I edit my Display Name inline, while Full Name, DOB, Country, Phone, and Mail ID show a Lock icon?',
+    a: 'Display Name is a platform handle that you can edit anytime using its Edit Icon. Legal identity fields (Full Name, Date of Birth, Address, Country) are locked to match your verified KYC documents for regulatory compliance—use KYC "Re-Setup" to renew legal documents. Phone Number and Mail ID updates require dedicated OTP confirmation.',
+    linkHash: '#module/profile',
+    linkLabel: 'View Manage Profile Field Rules'
+  },
+  {
+    id: 'faq-nominee-purpose',
+    category: 'security',
+    categoryLabel: '2FA & Profile',
+    modules: ['profile', 'signup'],
+    featured: false,
+    q: 'Who should I add under Nominee Details and what happens in an emergency?',
+    a: 'A Nominee is an authorized emergency contact (Legal Name, Relation, Date of Birth, Email ID) designated to manage or claim your account funds in case of an emergency, strictly subject to Zyvest compliance verification under platform policy. You can add or update nominee info during onboarding Step 3 or later in Profile & Account.',
+    linkHash: '#module/signup/nominee',
+    linkLabel: 'View Nominee Rules'
+  },
+  {
+    id: 'faq-deposit-wallet-vs-mt5',
+    category: 'wallet',
+    categoryLabel: 'Wallet & Treasury',
+    modules: ['wallet'],
+    featured: false,
+    q: 'What is the difference between "Deposit To Wallet" and "Deposit To MT5 Account", and what does "Move Funds to MT5" do?',
+    a: '"Deposit To Wallet" funds your central Zyvest balance via Fiat Currency (bank wire) or Crypto Currency. "Deposit To MT5 Account" lets you target a specific MT5 account ID directly using 3 transaction methods: Fiat Currency, Crypto Currency, OR "Move Funds to MT5"—an instant internal transfer from your existing Wallet balance with no proof screenshot required.',
+    linkHash: '#module/wallet',
+    linkLabel: 'Open Deposit Guide & Demo'
+  },
+  {
+    id: 'faq-deposit-proof-rules',
+    category: 'wallet',
+    categoryLabel: 'Wallet & Treasury',
+    modules: ['wallet'],
+    featured: false,
+    q: 'What proof rules apply when depositing Fiat or Crypto, and why must I enter the exact USD amount?',
+    a: 'After selecting your "From Bank Account" (from My Bank Accounts) and "To Bank Account" (Zyvest Admin treasury bank), enter the exact transferred amount matching your payment receipt (the UI displays the real-time Converted Value below). Attach a clear payment screenshot/receipt via drag-and-drop or manual browse in JPEG, PNG, or PDF format (max 10 MB) so finance personnel can verify and credit your order.',
+    linkHash: '#module/wallet',
+    linkLabel: 'Test Deposit Proof Uploader'
+  },
+  {
+    id: 'faq-p2p-find-user',
+    category: 'wallet',
+    categoryLabel: 'Wallet & Treasury',
+    modules: ['wallet'],
+    featured: false,
+    q: 'How does P2P Wallet Transfer make sure I do not send money to the wrong account?',
+    a: 'In the Transfer modal under "Wallet Transfer", type the recipient name or User ID (e.g. ZYVE-742) and click "Find User". The visual P2P flow card updates live to show your profile card (avatar, name, ID) pointing directly to the validated recipient card before you type the amount and click "Send Transfer Request".',
+    linkHash: '#module/wallet',
+    linkLabel: 'Test P2P Transfer Modal'
+  },
+  {
+    id: 'faq-bank-connect-fields',
+    category: 'wallet',
+    categoryLabel: 'Wallet & Treasury',
+    modules: ['wallet'],
+    featured: false,
+    q: 'What details are required to connect a Bank Account (/add_bank) for deposits and withdrawals?',
+    a: 'Bank Account Connect requires Account Holder Name (matching your KYC legal name), Account Number, Country, Swift Code, Bank selection, Branch, and a Proof of Bank Account document up to 10 MB. IFSC Code, IBAN Number, and Bank Address are also provided (with IFSC/IBAN optional depending on your country\'s banking corridor).',
+    linkHash: '#module/wallet',
+    linkLabel: 'Open Bank Connect Modal Demo'
+  },
+  {
+    id: 'faq-usdt-whitelist',
+    category: 'wallet',
+    categoryLabel: 'Wallet & Treasury',
+    modules: ['wallet'],
+    featured: false,
+    q: 'How do I save a USDT address for crypto withdrawals?',
+    a: 'Under "My USDT Address" on the Wallet page, click "+ Add New" to open the "Save Crypto Address" modal. Choose the cryptocurrency/network (e.g. USDT TRC-20 or ERC-20), paste your wallet address, and click "Save Address" to add it to your payout whitelist.',
+    linkHash: '#module/wallet',
+    linkLabel: 'Test Save Crypto Address Modal'
+  },
+  {
+    id: 'faq-mt5-live-vs-demo',
+    category: 'b2b',
+    categoryLabel: 'MT5 & B2B / IB',
+    modules: ['wallet', 'profile'],
+    featured: false,
+    q: 'How do I create a new MT5 Live or Demo account, and what leverage choices exist?',
+    a: 'In the Wallet under "My MT5 Accounts", click "+ Add New" and toggle between "Live Account" and "Demo Account". Select your Account Type (such as Copier Grp), choose your Leverage (100, 200, 300, or 500), enter an Initial Deposit in USD, and click Submit.',
+    linkHash: '#module/wallet',
+    linkLabel: 'Test Create MT5 Modal'
+  },
+  {
+    id: 'faq-account-types-comparison',
+    category: 'b2b',
+    categoryLabel: 'MT5 & B2B / IB',
+    modules: ['profile'],
+    featured: false,
+    q: 'Which Account Type should I choose inside "Choose a plan that is right for you"?',
+    a: 'Choose Copier Group (0.0-1.2 pips, up to 1:500) to follow master traders; Standard Account (1.0-1.8 pips, zero commission) for everyday discretionary trading; Raw Spread ECN (from 0.0 pips + $3.50/lot/side) for scalpers and EAs; or VIP / Institutional (from $10,000, custom volume rebates, 1:200 leverage) for B2B desks.',
+    linkHash: '#b2b',
+    linkLabel: 'Compare Full B2B Plan Matrix'
+  },
+  {
+    id: 'faq-ib-enable-guardrail',
+    category: 'b2b',
+    categoryLabel: 'MT5 & B2B / IB',
+    modules: ['profile'],
+    featured: false,
+    q: 'Why can\'t an Admin switch a newly created IB Type to "Enabled" right away?',
+    a: 'Zyvest enforces a B2B configuration guardrail: an IB Type stays Disabled until its commission Levels/Tiers and eligible trading Symbols are explicitly configured and saved via the Add/Edit IB Type workflow.',
+    linkHash: '#admin/ib',
+    linkLabel: 'Inspect IB Type Documentation'
+  },
+  {
+    id: 'faq-zero-api-offline',
+    category: 'b2b',
+    categoryLabel: 'MT5 & B2B / IB',
+    modules: ['login', 'signup', 'profile', 'wallet'],
+    featured: false,
+    q: 'Does this Help Center send any API requests or expose internal UAT/production servers?',
+    a: 'No. This B2B Help Center is 100% static and self-contained. Zero network/API calls (fetch, XHR, or external endpoints) exist anywhere on the user side, and all interactive modals (Login, 2FA Gate, Deposit, Withdraw, P2P Transfer, MT5, Bank Connect, Save Crypto Address) simulate state purely inside your browser memory.',
+    linkHash: '#demo',
+    linkLabel: 'Launch 100% Offline Simulator'
+  }
+];
+
 const viewElements = {
   home: document.querySelector('#overviewView'),
+  architecture: document.querySelector('#architectureView'),
   user: document.querySelector('#userView'),
-  admin: document.querySelector('#adminView')
+  b2b: document.querySelector('#b2bView'),
+  admin: document.querySelector('#adminView'),
+  faq: document.querySelector('#faqView')
 };
 const grid = document.querySelector('#moduleGrid');
 const search = document.querySelector('#searchInput');
@@ -734,19 +1081,237 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
 
-function setView(view) {
+function attachImageFallbacks(root = document) {
+  root.querySelectorAll('img[src*="./screenshots/"]').forEach(img => {
+    if (img.dataset.fallbackBound) return;
+    img.dataset.fallbackBound = '1';
+    const applyFallback = () => {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = '1';
+      const box = document.createElement('div');
+      box.className = 'wireframe-fallback';
+      const title = img.dataset.fallbackTitle || img.alt || 'Zyvest Reference Screen';
+      const sub = img.dataset.fallbackSub || 'Platform UI architectural specification card';
+      box.innerHTML = `<span class="wireframe-fallback-badge">ARCHITECTURAL VIEW</span><strong>${escapeHtml(title)}</strong><small>${escapeHtml(sub)}</small>`;
+      img.replaceWith(box);
+    };
+    if (img.complete && img.naturalWidth === 0) {
+      applyFallback();
+    } else {
+      img.addEventListener('error', applyFallback);
+    }
+  });
+}
+
+function updateUrlHash(hash) {
+  if (!hash) return;
+  const normalized = hash.startsWith('#') ? hash : `#${hash}`;
+  if (window.location.hash !== normalized) {
+    history.replaceState(null, '', normalized);
+  }
+}
+
+function copyShareableRoute(hashText, btn) {
+  const fullUrl = `${window.location.origin}${window.location.pathname}${hashText}`;
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(fullUrl).catch(() => {});
+  }
+  if (btn) {
+    const old = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = old; }, 1400);
+  }
+  showZyvestToast(`Direct link copied: ${hashText}`);
+}
+
+function setView(view, skipHash = false) {
   if (!viewElements[view]) return;
   currentView = view;
-  Object.entries(viewElements).forEach(([name, element]) => { element.hidden = name !== view; });
-  document.querySelectorAll('.nav-button').forEach(button => button.classList.toggle('active', button.dataset.view === view || (view === 'home' && button.dataset.view === 'home')));
-  document.querySelectorAll('.switch-button').forEach(button => button.classList.toggle('selected', button.dataset.view === view));
-  document.querySelector('.top-links').classList.remove('open');
-  document.querySelector('#menuToggle').setAttribute('aria-expanded', 'false');
+  Object.entries(viewElements).forEach(([name, element]) => {
+    if (element) element.hidden = name !== view;
+  });
+  document.querySelectorAll('.nav-button').forEach(button => {
+    button.classList.toggle('active', button.dataset.view === view);
+  });
+  document.querySelectorAll('.switch-button').forEach(button => {
+    const isHomeUserDefault = view === 'home' && button.closest('#overviewView') && button.dataset.view === 'user';
+    button.classList.toggle('selected', button.dataset.view === view || Boolean(isHomeUserDefault));
+  });
+  document.querySelector('.top-links')?.classList.remove('open');
+  document.querySelector('#menuToggle')?.setAttribute('aria-expanded', 'false');
+  if (!skipHash) {
+    updateUrlHash(view === 'home' ? '#overview' : `#${view}`);
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function renderModules() {
-  const query = search.value.trim().toLowerCase();
+function renderRouteDirectory() {
+  const target = document.querySelector('#routeDirectoryGrid');
+  if (!target) return;
+  target.innerHTML = routeDirectoryData.map(item => `
+    <article class="route-card">
+      <div class="route-card-top">
+        <span class="route-scope">${escapeHtml(item.scope)}</span>
+        <button type="button" class="route-copy-btn" data-copy-hash="${escapeHtml(item.hash)}" title="Copy direct link ${escapeHtml(item.hash)}">Copy link</button>
+      </div>
+      <strong>${escapeHtml(item.title)}</strong>
+      <p>${escapeHtml(item.desc)}</p>
+      <div class="route-card-foot">
+        <a href="${escapeHtml(item.hash)}" class="route-hash" data-direct-hash="${escapeHtml(item.hash)}">${escapeHtml(item.hash)}</a>
+        <a href="${escapeHtml(item.hash)}" class="route-open-link" data-direct-hash="${escapeHtml(item.hash)}">${escapeHtml(item.action)}</a>
+      </div>
+    </article>
+  `).join('');
+
+  target.querySelectorAll('[data-copy-hash]').forEach(btn => {
+    btn.addEventListener('click', () => copyShareableRoute(btn.dataset.copyHash, btn));
+  });
+  target.querySelectorAll('[data-direct-hash]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      navigateByHash(link.dataset.directHash);
+    });
+  });
+}
+
+function renderArchitectureInspector(layerId = architectureLayers[0].id) {
+  const row = document.querySelector('#archNodesRow');
+  const inspector = document.querySelector('#archInspector');
+  if (!row || !inspector) return;
+
+  row.innerHTML = architectureLayers.map(layer => `
+    <button type="button" class="arch-node-btn ${layer.id === layerId ? 'active' : ''}" data-arch-layer="${layer.id}">
+      <span class="arch-layer-num">${escapeHtml(layer.layer)}</span>
+      <strong>${escapeHtml(layer.title)}</strong>
+      <small>${escapeHtml(layer.subtitle)}</small>
+    </button>
+  `).join('');
+
+  const active = architectureLayers.find(l => l.id === layerId) || architectureLayers[0];
+  inspector.innerHTML = `
+    <div class="section-head-split" style="margin-bottom:8px">
+      <div>
+        <span class="eyebrow">${escapeHtml(active.layer)} · SYSTEM SPECIFICATION</span>
+        <h3 style="margin:4px 0;font-family:var(--display);font-size:1.25rem;color:var(--ink)">${escapeHtml(active.title)}</h3>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="pill-action" id="archCopyHashBtn">Copy ${escapeHtml(active.route)}</button>
+        <a href="${escapeHtml(active.route)}" class="primary-button" style="padding:8px 14px;font-size:0.8rem;text-decoration:none" id="archOpenRouteBtn">Open Layer Guide →</a>
+      </div>
+    </div>
+    <p style="margin:0;color:var(--muted);font-size:0.9rem;line-height:1.55">${escapeHtml(active.summary)}</p>
+    <div class="arch-inspector-grid">
+      <div class="arch-spec-box">
+        <h4>Key Screens &amp; Capabilities</h4>
+        <ul>${active.components.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>
+      </div>
+      <div class="arch-spec-box">
+        <h4>Governance &amp; Security Constraints</h4>
+        <ul>${active.rules.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul>
+      </div>
+    </div>
+  `;
+
+  row.querySelectorAll('[data-arch-layer]').forEach(btn => {
+    btn.addEventListener('click', () => renderArchitectureInspector(btn.dataset.archLayer));
+  });
+  inspector.querySelector('#archCopyHashBtn')?.addEventListener('click', e => copyShareableRoute(active.route, e.currentTarget));
+  inspector.querySelector('#archOpenRouteBtn')?.addEventListener('click', e => {
+    e.preventDefault();
+    navigateByHash(active.route);
+  });
+}
+
+function buildFaqAccordionHtml(items, openFirst = false) {
+  return items.map((item, idx) => {
+    const isOpen = openFirst && idx === 0;
+    return `
+      <article class="faq-item ${isOpen ? 'open' : ''}" id="${escapeHtml(item.id)}">
+        <button type="button" class="faq-trigger" aria-expanded="${isOpen ? 'true' : 'false'}" data-faq-toggle="${escapeHtml(item.id)}">
+          <div class="faq-trigger-meta">
+            <div class="faq-tag-row">
+              <span class="faq-cat-tag">${escapeHtml(item.categoryLabel)}</span>
+              <code>#${escapeHtml(item.id)}</code>
+            </div>
+            <span class="faq-q-text">${escapeHtml(item.q)}</span>
+          </div>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-body" ${isOpen ? '' : 'hidden'}>
+          <div>${escapeHtml(item.a)}</div>
+          <div class="faq-body-foot">
+            <a href="${escapeHtml(item.linkHash)}" class="faq-related-link" data-direct-hash="${escapeHtml(item.linkHash)}">${escapeHtml(item.linkLabel)} →</a>
+            <button type="button" class="route-copy-btn" data-copy-hash="#${escapeHtml(item.id)}">Copy FAQ Link</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function wireFaqContainer(container) {
+  if (!container) return;
+  container.querySelectorAll('[data-faq-toggle]').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const article = trigger.closest('.faq-item');
+      const body = article?.querySelector('.faq-body');
+      const nowOpen = !article.classList.contains('open');
+      article.classList.toggle('open', nowOpen);
+      trigger.setAttribute('aria-expanded', String(nowOpen));
+      if (body) body.hidden = !nowOpen;
+    });
+  });
+  container.querySelectorAll('[data-direct-hash]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      navigateByHash(link.dataset.directHash);
+    });
+  });
+  container.querySelectorAll('[data-copy-hash]').forEach(btn => {
+    btn.addEventListener('click', () => copyShareableRoute(btn.dataset.copyHash, btn));
+  });
+}
+
+let activeFaqCategory = 'all';
+function renderAllFaqSections() {
+  const overviewList = document.querySelector('#overviewFaqList');
+  if (overviewList) {
+    overviewList.innerHTML = buildFaqAccordionHtml(zyvestFaqs.filter(f => f.featured), true);
+    wireFaqContainer(overviewList);
+  }
+  const userInline = document.querySelector('#userInlineFaqList');
+  if (userInline) {
+    userInline.innerHTML = buildFaqAccordionHtml(zyvestFaqs.filter(f => f.category === 'onboarding' || f.category === 'wallet').slice(0, 6), false);
+    wireFaqContainer(userInline);
+  }
+  const b2bInline = document.querySelector('#b2bInlineFaqList');
+  if (b2bInline) {
+    b2bInline.innerHTML = buildFaqAccordionHtml(zyvestFaqs.filter(f => f.category === 'b2b'), true);
+    wireFaqContainer(b2bInline);
+  }
+  renderFaqHub();
+}
+
+function renderFaqHub() {
+  const hubList = document.querySelector('#faqHubList');
+  const faqSearch = document.querySelector('#faqSearchInput');
+  const faqEmpty = document.querySelector('#faqEmptyState');
+  if (!hubList) return;
+  const q = (faqSearch?.value || '').trim().toLowerCase();
+  const filtered = zyvestFaqs.filter(item => {
+    const catMatch = activeFaqCategory === 'all' || item.category === activeFaqCategory;
+    const textMatch = !q || `${item.q} ${item.a} ${item.categoryLabel}`.toLowerCase().includes(q);
+    return catMatch && textMatch;
+  });
+  hubList.innerHTML = buildFaqAccordionHtml(filtered, filtered.length > 0 && q.length === 0 && activeFaqCategory === 'all');
+  wireFaqContainer(hubList);
+  hubList.hidden = filtered.length === 0;
+  if (faqEmpty) faqEmpty.hidden = filtered.length > 0;
+}
+
+function renderModuleGridInto(gridEl, emptyEl, queryText) {
+  if (!gridEl) return;
+  const query = (queryText || '').trim().toLowerCase();
   const visible = modules.filter(module => {
     let text = `${module.title} ${module.number || ''} ${module.step || ''} ${module.path} ${module.summary} ${module.flow.join(' ')} ${module.rules.join(' ')} ${module.checks.join(' ')}`;
     if (module.hasSubmodules) {
@@ -756,7 +1321,7 @@ function renderModules() {
     }
     return text.toLowerCase().includes(query);
   });
-  grid.innerHTML = visible.map(module => `
+  gridEl.innerHTML = visible.map(module => `
     <button class="module-card" data-module="${module.id}" aria-label="Open ${escapeHtml(module.title)} guide">
       <div class="module-card-header">
         <span class="module-card-number">${escapeHtml(module.number || '')}</span>
@@ -768,16 +1333,25 @@ function renderModules() {
       ${module.hasSubmodules ? '<div class="submodule-pill-list"><span class="submodule-pill">Step 1: Sign up</span><span class="submodule-pill">Step 2: KYC</span><span class="submodule-pill">Step 3: Nominee</span><span class="submodule-pill">Step 4: Pending KYC Approval</span></div>' : ''}
       ${module.id === 'profile' ? '<div class="submodule-pill-list"><span class="submodule-pill">User Level Upgrade</span><span class="submodule-pill">Account Types: Copier Group</span><span class="submodule-pill">Spread & Leverage</span><span class="submodule-pill">Manage Profile</span><span class="submodule-pill">KYC Re-Setup</span><span class="submodule-pill">2FA: Mail & App</span></div>' : ''}
       ${module.id === 'wallet' ? '<div class="submodule-pill-list"><span class="submodule-pill">Withdrawable Balance</span><span class="submodule-pill">Deposit to Wallet/MT5</span><span class="submodule-pill">Withdrawal Payouts</span><span class="submodule-pill">P2P & MT5 Transfer</span><span class="submodule-pill">MT5 Accounts</span><span class="submodule-pill">Bank Connect</span><span class="submodule-pill">USDT Address</span><span class="submodule-pill">Ledger History</span></div>' : ''}
-      <span class="module-action">Open overview <b>→</b></span>
+      <span class="module-action"><span>Open manual &amp; demos <b>→</b></span><span class="module-route-tag">#module/${escapeHtml(module.id)}</span></span>
     </button>`).join('');
-  empty.hidden = visible.length > 0;
-  grid.hidden = visible.length === 0;
-  grid.querySelectorAll('[data-module]').forEach(button => button.addEventListener('click', () => openModule(button.dataset.module)));
+  if (emptyEl) emptyEl.hidden = visible.length > 0;
+  gridEl.hidden = visible.length === 0;
+  gridEl.querySelectorAll('[data-module]').forEach(button => button.addEventListener('click', () => openModule(button.dataset.module)));
+}
+
+function renderModules() {
+  renderModuleGridInto(grid, empty, search?.value);
+  const homeGrid = document.querySelector('#homeModuleGrid');
+  const homeEmpty = document.querySelector('#homeEmptyState');
+  const overviewSearch = document.querySelector('#overviewSearchInput');
+  renderModuleGridInto(homeGrid, homeEmpty, overviewSearch?.value);
 }
 
 function openOnboardingSubmodule(id, opener) {
   const sub = onboardingSubmodules[id];
   if (!sub) return;
+  updateUrlHash(`#module/signup/${id}`);
   const detail = document.createElement('section');
   detail.className = 'detail-page onboarding-subpage';
   detail.setAttribute('role', 'dialog');
@@ -2213,16 +2787,25 @@ function openZyvestUserFlowSimulator(opener) {
 function openModule(id) {
   const module = modules.find(item => item.id === id);
   if (!module) return;
+  updateUrlHash(`#module/${id}`);
   const screenshots = guideScreenshots[module.id] || [];
+  const relatedFaqs = zyvestFaqs.filter(f => (f.modules || []).includes(id));
   const detail = document.createElement('section');
   detail.className = 'detail-page';
   detail.setAttribute('role', 'dialog');
   detail.setAttribute('aria-modal', 'true');
   detail.setAttribute('aria-labelledby', 'detailTitle');
   detail.innerHTML = `
-    <div class="detail-topbar"><button class="back-link close-detail">← All User guides</button><span class="detail-counter">ZYVEST WEBSITE GUIDE · ${escapeHtml(module.number ? module.number + ' · ' : '')}${escapeHtml(module.path)}</span><button class="close-button close-detail" aria-label="Close guide">×</button></div>
+    <div class="detail-topbar">
+      <button class="back-link close-detail">← Back to Manual</button>
+      <span class="detail-counter">ZYVEST MANUAL · ${escapeHtml(module.number ? module.number + ' · ' : '')}${escapeHtml(module.path)}</span>
+      <div class="detail-topbar-right">
+        <button type="button" class="route-copy-btn copy-module-route" data-copy-hash="#module/${escapeHtml(id)}">Copy #module/${escapeHtml(id)}</button>
+        <button class="close-button close-detail" aria-label="Close guide">×</button>
+      </div>
+    </div>
     <div class="detail-content">
-      <p class="eyebrow">HELP CENTER · USER GUIDE${module.step ? ` · ${escapeHtml(module.step.toUpperCase())}` : ''}</p><h1 id="detailTitle">${escapeHtml(module.title)}</h1><p class="detail-intro">${escapeHtml(module.summary)}</p>
+      <p class="eyebrow">USER MANUAL · ${escapeHtml(module.step ? module.step.toUpperCase() : 'SPECIFICATION')}</p><h1 id="detailTitle">${escapeHtml(module.title)}</h1><p class="detail-intro">${escapeHtml(module.summary)}</p>
       <div class="flow-layout">
         <section class="detail-panel"><h2>Steps on the Zyvest website</h2><ol class="flow-list">${module.flow.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol></section>
         <section class="detail-panel check-panel"><h2>What to verify</h2><ul>${module.checks.map(check => `<li>${escapeHtml(check)}</li>`).join('')}</ul></section>
@@ -2409,8 +2992,22 @@ function openModule(id) {
           `).join('')}
         </section>
       ` : ''}
-      <section class="screenshots-panel"><div class="screenshot-heading"><div><p class="eyebrow">VISUAL WALKTHROUGH</p><h2>Website step screenshots</h2><p>Reference screenshots for the steps in this guide.</p></div></div>
-        <div class="screenshot-grid">${screenshots.length ? screenshots.map(screenshot => `<figure class="screenshot-card"><img src="${escapeHtml(screenshot.src)}" alt="${escapeHtml(screenshot.alt || screenshot.caption || module.title)}"><figcaption>${escapeHtml(screenshot.caption || '')}</figcaption></figure>`).join('') : '<div class="screenshot-empty">Screenshots for this guide will appear here when added to the Help Center.</div>'}</div>
+      ${relatedFaqs.length ? `
+        <section class="detail-panel business-rules" style="margin-top:18px">
+          <div class="ib-section-heading">
+            <div>
+              <p class="eyebrow">USER-PERSPECTIVE FAQ</p>
+              <h2>Common Questions About ${escapeHtml(module.title)}</h2>
+            </div>
+            <span>${relatedFaqs.length} Q&amp;As</span>
+          </div>
+          <div class="faq-accordion-list" id="moduleContextualFaqList">
+            ${buildFaqAccordionHtml(relatedFaqs, false)}
+          </div>
+        </section>
+      ` : ''}
+      <section class="screenshots-panel"><div class="screenshot-heading"><div><p class="eyebrow">VISUAL WALKTHROUGH</p><h2>Website step screenshots</h2><p>Reference architectural views and screens for the steps in this guide.</p></div></div>
+        <div class="screenshot-grid">${screenshots.length ? screenshots.map(screenshot => `<figure class="screenshot-card"><img src="${escapeHtml(screenshot.src)}" alt="${escapeHtml(screenshot.alt || screenshot.caption || module.title)}"><figcaption>${escapeHtml(screenshot.caption || '')}</figcaption></figure>`).join('') : '<div class="screenshot-empty">Use the Interactive Demo buttons above to inspect live UI replicas with zero backend calls.</div>'}</div>
       </section>
     </div>`;
   document.body.append(detail);
@@ -2418,8 +3015,12 @@ function openModule(id) {
   const close = () => {
     detail.remove();
     document.body.style.overflow = '';
+    updateUrlHash(currentView === 'home' ? '#overview' : `#${currentView}`);
   };
   detail.querySelectorAll('.close-detail').forEach(button => button.addEventListener('click', close));
+  detail.querySelector('.copy-module-route')?.addEventListener('click', e => copyShareableRoute(`#module/${id}`, e.currentTarget));
+  wireFaqContainer(detail.querySelector('#moduleContextualFaqList'));
+  attachImageFallbacks(detail);
   detail.querySelectorAll('[data-submodule]').forEach(subButton => {
     subButton.addEventListener('click', () => {
       openOnboardingSubmodule(subButton.dataset.submodule, subButton);
@@ -2500,13 +3101,14 @@ function openIbModule(id, opener) {
       ${module.comingSoon ? `<section class="admin-coming-soon"><span class="admin-coming-soon-label">GUIDE STATUS</span><h2>Under construction</h2><p>The detailed ${escapeHtml(module.title)} guide will be added when its workflow and reference screens are available.</p></section>` : `
         <section class="detail-panel ib-flow-panel"><h2>How to use this page</h2><ol class="flow-list">${module.flow.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol></section>
         <section class="dashboard-explanation ib-reference-section"><div class="ib-section-heading"><div><p class="eyebrow">SCREEN BY SCREEN</p><h2>Reference screenshots</h2></div><span>${references.length} screenshots</span></div>
-          <div class="customer-reference-grid ib-reference-grid ib-reference-grid-${references.length}" aria-label="${escapeHtml(module.title)} screenshots">${references.map(([file,caption]) => `<figure class="customer-reference"><img src="./screenshots/${escapeHtml(file)}" alt="${escapeHtml(caption)}" loading="lazy"><figcaption>${escapeHtml(caption)}</figcaption></figure>`).join('')}</div>
+          <div class="customer-reference-grid ib-reference-grid ib-reference-grid-${references.length}" aria-label="${escapeHtml(module.title)} screenshots">${references.map(([file,caption]) => `<figure class="customer-reference"><img src="./screenshots/${escapeHtml(file)}" alt="${escapeHtml(caption)}" loading="lazy" data-fallback-title="${escapeHtml(module.title)}" data-fallback-sub="${escapeHtml(caption)}"><figcaption>${escapeHtml(caption)}</figcaption></figure>`).join('')}</div>
         </section>
         ${module.sections.map(group => `<section class="dashboard-explanation ib-explanation-section"><h2>${escapeHtml(group.title)}</h2><div class="dashboard-metric-grid customer-guide-grid">${group.items.map(([title,text]) => `<article class="dashboard-info-card"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></article>`).join('')}</div></section>`).join('')}
       `}
-      <aside class="admin-reference-note"><strong>About this guide</strong><p>This Help Center explains how to read the separate Zyvest website. It does not perform IB administration or change user or account data. Labels and actions are described from the supplied screenshots.</p></aside>
+      <aside class="admin-reference-note"><strong>About this guide</strong><p>This Help Center explains how to read the separate Zyvest website. It does not perform IB administration or change user or account data.</p></aside>
     </div>`;
   document.body.append(detail);
+  attachImageFallbacks(detail);
   detail.querySelectorAll('.close-ib-detail').forEach(button => button.addEventListener('click', () => {
     detail.remove();
     opener?.focus();
@@ -2525,19 +3127,27 @@ function openIbModule(id, opener) {
 function openAdminArea(id) {
   const area = adminAreas[id];
   if (!area) return;
+  updateUrlHash(`#admin/${id}`);
   const detail = document.createElement('section');
   detail.className = 'detail-page';
   detail.setAttribute('role', 'dialog');
   detail.setAttribute('aria-modal', 'true');
   detail.setAttribute('aria-labelledby', 'adminDetailTitle');
   detail.innerHTML = `
-    <div class="detail-topbar"><button class="back-link close-admin-detail">← Admin overview</button><span class="detail-counter">ZYVEST WEBSITE · ADMIN GUIDE</span><button class="close-button close-admin-detail" aria-label="Close guide">×</button></div>
+    <div class="detail-topbar">
+      <button class="back-link close-admin-detail">← Admin overview</button>
+      <span class="detail-counter">ZYVEST ADMIN · ${escapeHtml(area.title.toUpperCase())}</span>
+      <div class="detail-topbar-right">
+        <button type="button" class="route-copy-btn copy-admin-route">Copy #admin/${escapeHtml(id)}</button>
+        <button class="close-button close-admin-detail" aria-label="Close guide">×</button>
+      </div>
+    </div>
     <div class="detail-content admin-detail-content">
       <p class="eyebrow">HELP CENTER · ADMIN GUIDE</p>
       <h1 id="adminDetailTitle">${escapeHtml(area.title)}</h1>
       ${area.summary ? `<p class="detail-intro">${escapeHtml(area.summary)}</p>` : ''}
       ${area.directory ? `<div class="ib-module-grid" aria-label="IB guide modules">${ibModuleCards.map((module, index) => `<button type="button" class="ib-module-card" data-ib-module="${module.id}"><span class="ib-module-number">${String(index + 1).padStart(2,'0')}</span><strong>${escapeHtml(module.title)}</strong><span>${escapeHtml(module.summary)}</span><b>${module.comingSoon ? 'Under construction' : 'Open guide'} <i>→</i></b></button>`).join('')}</div>` : area.comingSoon ? `<section class="admin-coming-soon"><span class="admin-coming-soon-label">GUIDE STATUS</span><h2>Update coming soon</h2><p>The detailed ${escapeHtml(area.title)} guide will be added when its workflow is provided.</p></section>` : `
-        ${area.references?.length ? `<section class="customer-reference-grid${area.title === 'Support' ? ' support-reference-grid' : ''}" aria-label="${escapeHtml(area.title)} screenshots">${area.references.map(ref => `<figure class="customer-reference"><img src="${escapeHtml(ref.src)}" alt="${escapeHtml(ref.alt)}"><figcaption>${escapeHtml(ref.caption)}</figcaption></figure>`).join('')}</section>` : ''}
+        ${area.references?.length ? `<section class="customer-reference-grid${area.title === 'Support' ? ' support-reference-grid' : ''}" aria-label="${escapeHtml(area.title)} screenshots">${area.references.map(ref => `<figure class="customer-reference"><img src="${escapeHtml(ref.src)}" alt="${escapeHtml(ref.alt)}" data-fallback-title="${escapeHtml(area.title)}" data-fallback-sub="${escapeHtml(ref.caption)}"><figcaption>${escapeHtml(ref.caption)}</figcaption></figure>`).join('')}</section>` : ''}
         ${area.flow?.length ? `<section class="detail-panel support-flow-panel"><h2>Create a ticket for a user</h2><ol class="flow-list">${area.flow.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol></section>` : ''}
         ${area.sections?.map(group => `<section class="dashboard-explanation"><h2>${escapeHtml(group.title)}</h2><div class="dashboard-metric-grid customer-guide-grid">${group.items.map(([title, text]) => `<article class="dashboard-info-card"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></article>`).join('')}</div></section>`).join('') || ''}
         ${area.charts?.length ? `<section class="dashboard-explanation"><h2>Charts</h2><div class="dashboard-chart-grid">${area.charts.map(chart => `<article class="dashboard-info-card"><h3>${escapeHtml(chart.title)}</h3><p>${escapeHtml(chart.text)}</p></article>`).join('')}</div></section>` : ''}
@@ -2547,8 +3157,14 @@ function openAdminArea(id) {
     </div>`;
   document.body.append(detail);
   document.body.style.overflow = 'hidden';
-  const close = () => { detail.remove(); document.body.style.overflow = ''; };
+  attachImageFallbacks(detail);
+  const close = () => {
+    detail.remove();
+    document.body.style.overflow = '';
+    updateUrlHash('#admin');
+  };
   detail.querySelectorAll('.close-admin-detail').forEach(button => button.addEventListener('click', close));
+  detail.querySelector('.copy-admin-route')?.addEventListener('click', e => copyShareableRoute(`#admin/${id}`, e.currentTarget));
   detail.querySelector('.ib-module-grid')?.addEventListener('click', event => {
     const card = event.target.closest('[data-ib-module]');
     if (card) openIbModule(card.dataset.ibModule, card);
@@ -2568,16 +3184,135 @@ function keepFocusInside(event, container) {
   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 }
 
-document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
+function navigateByHash(rawHash) {
+  const clean = String(rawHash || window.location.hash || '#overview').replace(/^#/, '').trim();
+  document.querySelectorAll('.detail-page').forEach(el => el.remove());
+  document.body.style.overflow = '';
+
+  if (!clean || clean === 'overview' || clean === 'home') {
+    setView('home', true);
+    updateUrlHash('#overview');
+    return;
+  }
+  if (clean === 'demo') {
+    if (!viewElements[currentView]) setView('home', true);
+    openZyvestUserFlowSimulator();
+    return;
+  }
+  if (viewElements[clean]) {
+    setView(clean, true);
+    updateUrlHash(`#${clean}`);
+    return;
+  }
+  if (clean.startsWith('module/')) {
+    const parts = clean.split('/');
+    const modId = parts[1];
+    const subId = parts[2];
+    setView('user', true);
+    openModule(modId);
+    if (subId && onboardingSubmodules[subId]) {
+      openOnboardingSubmodule(subId);
+    }
+    return;
+  }
+  if (clean.startsWith('admin/')) {
+    const areaId = clean.split('/')[1];
+    setView('admin', true);
+    openAdminArea(areaId);
+    return;
+  }
+  if (clean.startsWith('faq')) {
+    const sub = clean.includes('/') ? clean.split('/')[1] : '';
+    setView('faq', true);
+    if (sub) {
+      activeFaqCategory = sub;
+      document.querySelectorAll('[data-faq-filter]').forEach(p => p.classList.toggle('active', p.dataset.faqFilter === sub));
+      renderFaqHub();
+    }
+    updateUrlHash(sub ? `#faq/${sub}` : '#faq');
+    return;
+  }
+  // Specific FAQ anchor (#faq-...)
+  const matchingFaq = zyvestFaqs.find(f => f.id === clean);
+  if (matchingFaq) {
+    setView('faq', true);
+    activeFaqCategory = 'all';
+    document.querySelectorAll('[data-faq-filter]').forEach(p => p.classList.toggle('active', p.dataset.faqFilter === 'all'));
+    renderFaqHub();
+    const targetEl = document.getElementById(clean);
+    if (targetEl) {
+      targetEl.classList.add('open');
+      const trig = targetEl.querySelector('.faq-trigger');
+      const body = targetEl.querySelector('.faq-body');
+      trig?.setAttribute('aria-expanded', 'true');
+      if (body) body.hidden = false;
+      setTimeout(() => targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+    }
+  }
+}
+
+document.querySelectorAll('[data-view]').forEach(button => {
+  button.addEventListener('click', e => {
+    if (button.tagName === 'A') e.preventDefault();
+    setView(button.dataset.view);
+  });
+});
 document.querySelectorAll('.nav-button').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
 document.querySelectorAll('.roadmap-step[data-module]').forEach(button => {
-  button.addEventListener('click', () => openModule(button.dataset.module));
+  button.addEventListener('click', e => {
+    if (button.tagName === 'A') e.preventDefault();
+    openModule(button.dataset.module);
+  });
+});
+document.querySelectorAll('[data-submodule-link]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    navigateByHash(`#module/signup/${link.dataset.submoduleLink}`);
+  });
+});
+document.querySelectorAll('[data-admin-shortcut]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    navigateByHash(`#admin/${link.dataset.adminShortcut}`);
+  });
+});
+document.querySelectorAll('[data-faq-cat]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    navigateByHash(`#faq/${link.dataset.faqCat}`);
+  });
+});
+document.querySelectorAll('.footer-links a[data-route], .brand[data-route]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    navigateByHash(`#${link.dataset.route}`);
+  });
+});
+document.querySelector('#archOpenSimLink')?.addEventListener('click', e => {
+  e.preventDefault();
+  openZyvestUserFlowSimulator(e.currentTarget);
+});
+document.querySelector('#b2bOpenPlanModalBtn')?.addEventListener('click', e => {
+  openAccountTypesPlanModal(e.currentTarget);
+});
+document.querySelector('#heroLaunchDemoBtn')?.addEventListener('click', e => {
+  openZyvestUserFlowSimulator(e.currentTarget);
 });
 document.querySelector('.admin-function-grid')?.addEventListener('click', event => {
   const card = event.target.closest('[data-admin-area]');
   if (card) openAdminArea(card.dataset.adminArea);
 });
-search.addEventListener('input', renderModules);
+search?.addEventListener('input', renderModules);
+document.querySelector('#overviewSearchInput')?.addEventListener('input', renderModules);
+document.querySelector('#faqSearchInput')?.addEventListener('input', renderFaqHub);
+document.querySelectorAll('[data-faq-filter]').forEach(pill => {
+  pill.addEventListener('click', () => {
+    activeFaqCategory = pill.dataset.faqFilter;
+    document.querySelectorAll('[data-faq-filter]').forEach(p => p.classList.toggle('active', p === pill));
+    renderFaqHub();
+  });
+});
+
 const themeToggle = document.querySelector('#themeToggle');
 const themeIcon = themeToggle.querySelector('.theme-icon');
 const themeLabel = themeToggle.querySelector('.theme-label');
@@ -2589,8 +3324,8 @@ function setTheme(isDark, save = true) {
   themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
   themeToggle.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
   themeIcon.textContent = isDark ? '☀' : '☾';
-  themeLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
-  themeColor.setAttribute('content', isDark ? '#0c1511' : '#f4f6f8');
+  themeLabel.textContent = isDark ? 'Light' : 'Dark';
+  themeColor.setAttribute('content', isDark ? '#0b1410' : '#f4f7f5');
   if (save) {
     try { localStorage.setItem('zyvest-help-theme', isDark ? 'dark' : 'light'); } catch {}
   }
@@ -2600,7 +3335,7 @@ let savedTheme = null;
 try { savedTheme = localStorage.getItem('zyvest-help-theme'); } catch {}
 setTheme(savedTheme === 'dark', false);
 themeToggle.addEventListener('click', () => setTheme(!document.body.classList.contains('dark')));
-document.querySelector('#menuToggle').addEventListener('click', event => {
+document.querySelector('#menuToggle')?.addEventListener('click', event => {
   const nav = document.querySelector('.top-links');
   const isOpen = nav.classList.toggle('open');
   event.currentTarget.setAttribute('aria-expanded', String(isOpen));
@@ -2608,5 +3343,14 @@ document.querySelector('#menuToggle').addEventListener('click', event => {
 document.querySelector('#openUserFlowHeaderBtn')?.addEventListener('click', event => {
   openZyvestUserFlowSimulator(event.currentTarget);
 });
+window.addEventListener('hashchange', () => navigateByHash(window.location.hash));
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+attachImageFallbacks(document);
+renderRouteDirectory();
+renderArchitectureInspector();
 renderModules();
+renderAllFaqSections();
+if (window.location.hash) {
+  navigateByHash(window.location.hash);
+}
